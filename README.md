@@ -1,2 +1,1 @@
-# trustcart_api
-Backend for Trustcart, a seller storefront platform with escrow payments. Node.js, TypeScript, Express, Prisma, PostgreSQL, Redis, BullMQ, Paystack.
+Trustcart lets sellers open a store and sell to buyers who don't need an account. Buyer payments are held in escrow by the platform and released to the seller after delivery is confirmed (or automatically after N days). The API handles stock holds with automatic expiry, an order state machine, Paystack payments and webhooks, refunds, disputes, a platform fee ledger, and email notifications through a transactional outbox.
