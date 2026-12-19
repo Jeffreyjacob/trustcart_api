@@ -39,6 +39,10 @@ class EnvironmentVariables {
   @MinLength(10)
   JWT_ACCESS_SECRET!: string;
 
+  @IsInt()
+  @Min(1)
+  JWT_ACCESS_TTL_SECONDS!: number;
+
   @IsString()
   @IsNotEmpty()
   FRONTEND_URL!: string;
@@ -71,6 +75,10 @@ class EnvironmentVariables {
   @IsString()
   @IsNotEmpty()
   MAIL_FROM!: string;
+
+  @IsInt()
+  @Min(1)
+  REFRESH_TTL_DAYS!: number;
 }
 
 export function validate(config: Record<string, unknown>) {
