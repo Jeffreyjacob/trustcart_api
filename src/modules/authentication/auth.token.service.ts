@@ -24,33 +24,44 @@ export class TokenService {
   ) {}
 
   async issueSession(
-    userId: string,
+    user: { id: string; role: string },
+    userAgent?: string,
     familyId: string = randomUUID(),
-    userAgent: string,
   ) {
-    const accessToken = await this.jwt.signAsync({
-      sub: userId,
-      sid: familyId,
-    });
+    const accessToken = await this.jwt.signAsync(
+      {
+        sub: user.id,
+        sid: familyId,
+        role: user.role,
+      },
+      {
+        expiresIn: this.config.getOrThrow<number>('JWT_ACCESS_TTL_SECONDS'),
+      },
+    );
 
     const { raw, hash } = generateToken();
     const days = this.config.getOrThrow<number>('REFRESH_TTL_DAYS');
     const refreshExpiresAt = new Date(Date.now() + days * DAY_MS);
 
-    await this.prisma.refreshToken.create({
+    const row = await this.prisma.refreshToken.create({
       data: {
-        userId,
+        userId: user.id,
         familyId,
         tokenHash: hash,
         expiresAt: refreshExpiresAt,
-        userAgent,
+        userAgent: userAgent?.slice(0, 255),
       },
     });
 
-    return { accessToken, refreshToken: raw, refreshExpiresAt };
+    return {
+      accessToken,
+      refreshToken: raw,
+      refreshExpiresAt,
+      refreshId: row.id,
+    };
   }
 
-  async rotate(rawToken: string, userAgent: string) {
+  async rotate(rawToken: string, userAgent?: string) {
     const record = await this.prisma.refreshToken.findUnique({
       where: { tokenHash: hashToken(rawToken) },
     });
@@ -75,7 +86,25 @@ export class TokenService {
 
     if (claimed.count !== 1) throw new UnauthorizedException();
 
-    return this.issueSession(record.userId, record.familyId, userAgent);
+    const user = await this.prisma.user.findUnique({
+      where: { id: record.userId },
+      select: { id: true, role: true },
+    });
+
+    if (!user) throw new UnauthorizedException();
+
+    const session = await this.issueSession(
+      { id: user.id, role: user.role },
+      record.familyId,
+      userAgent,
+    );
+
+    await this.prisma.refreshToken.update({
+      where: { id: record.id },
+      data: { replaceById: session.refreshId },
+    });
+
+    return session;
   }
 
   async revokeByRawToken(rawToken: string) {
@@ -105,9 +134,16 @@ export class TokenService {
   }
 
   async revokeAllForUser(userId: string) {
+    const active = await this.prisma.refreshToken.findMany({
+      where: { userId, revokedAt: null },
+      select: { familyId: true },
+      distinct: ['familyId'],
+    });
+
     await this.prisma.refreshToken.updateMany({
       where: { userId, revokedAt: null },
       data: { revokedAt: new Date() },
     });
+    await this.denySessions(active.map((t) => t.familyId));
   }
 }

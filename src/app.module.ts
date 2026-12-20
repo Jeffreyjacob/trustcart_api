@@ -5,6 +5,7 @@ import { ConfigModule } from '@nestjs/config';
 import { validate } from './config/env.validator.js';
 import { DatabaseModule } from './infra/database/prisma.module.js';
 import { RedisModule } from './infra/redis/redis.module.js';
+import { AuthModule } from './modules/authentication/auth.module.js';
 
 @Global()
 @Module({
@@ -12,6 +13,7 @@ import { RedisModule } from './infra/redis/redis.module.js';
     ConfigModule.forRoot({ isGlobal: true, validate }),
     DatabaseModule,
     RedisModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],

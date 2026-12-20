@@ -1,12 +1,14 @@
 import {
   BadRequestException,
   ConflictException,
+  ForbiddenException,
   Injectable,
+  UnauthorizedException,
 } from '@nestjs/common';
 import { PrismaService } from '../../infra/database/prisma.service.js';
 import { ConfigService } from '@nestjs/config';
 import { CreateUserDto } from './dto/createUser.js';
-import argon2d from 'argon2';
+import argon2 from 'argon2';
 import {
   generateToken,
   hashToken,
@@ -14,6 +16,7 @@ import {
 import { AuthTokenType } from '../../../generated/prisma/enums.js';
 import { Prisma } from '../../../generated/prisma/client.js';
 import { LoginDto } from './dto/loginUser.js';
+import { TokenService } from './auth.token.service.js';
 
 const EMAIL_VERIFICATION_EXPIRES_MS = 60 * 60 * 1000;
 
@@ -22,12 +25,17 @@ export class AuthService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly configService: ConfigService,
+    private readonly tokenService: TokenService,
   ) {}
+
+  private readonly dummyHash = argon2.hash('trustcart-dummy-password', {
+    type: argon2.argon2id,
+  });
 
   async createUser(dto: CreateUserDto) {
     try {
-      const hashPassword = await argon2d.hash(dto.password, {
-        type: argon2d.argon2id,
+      const hashPassword = await argon2.hash(dto.password, {
+        type: argon2.argon2id,
       });
 
       const user = await this.prisma.$transaction(async (tx) => {
@@ -130,5 +138,34 @@ export class AuthService {
     };
   }
 
-  async login(dto: LoginDto) {}
+  async login(
+    dto: LoginDto,
+    userAgent: string,
+  ): Promise<{
+    accessToken: string;
+    refreshToken: string;
+    refreshExpiresAt: Date;
+  }> {
+    const user = await this.prisma.user.findUnique({
+      where: { email: dto.password },
+    });
+
+    const hashPassword = user?.passwordHash ?? (await this.dummyHash);
+
+    const comparePassword = await argon2.verify(hashPassword, dto.password);
+
+    if (!user || !comparePassword)
+      throw new UnauthorizedException('Invalid Credentials');
+
+    if (!user.emailVerified)
+      throw new ForbiddenException('Please verify user email');
+
+    const { accessToken, refreshToken, refreshExpiresAt } =
+      await this.tokenService.issueSession(
+        { id: user.id, role: user.role },
+        userAgent,
+      );
+
+    return { accessToken, refreshToken, refreshExpiresAt };
+  }
 }
