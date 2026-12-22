@@ -1,11 +1,30 @@
-import { Body, Controller, Param, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Headers,
+  HttpCode,
+  Post,
+  Req,
+  Res,
+  UnauthorizedException,
+  UseGuards,
+} from '@nestjs/common';
 import { AuthService } from './auth.service.js';
 import { CreateUserDto } from './dto/createUser.js';
 import { VerifyUserDto } from './dto/verifyUser.js';
+import { LoginDto } from './dto/loginUser.js';
+import type { Request, Response } from 'express';
+import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard.js';
+import { CurrentUser } from '../../common/decorators/current-user.decorator.js';
+import { TokenService } from './auth.token.service.js';
 
 @Controller('auth')
 export class AuthController {
-  constructor(private readonly authService: AuthService) {}
+  constructor(
+    private readonly authService: AuthService,
+    private readonly tokenService: TokenService,
+  ) {}
 
   @Post('/create')
   async createUser(@Body() dto: CreateUserDto) {
@@ -13,7 +32,72 @@ export class AuthController {
   }
 
   @Post('/verify-email')
+  @HttpCode(200)
   async verifyUser(@Body() dto: VerifyUserDto) {
     return await this.authService.verifyUser(dto.token);
+  }
+
+  @Post('/login')
+  @HttpCode(200)
+  async login(
+    @Body() dto: LoginDto,
+    @Headers('user-agent') userAgent: string | undefined,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    const { accessToken, refreshToken, refreshExpiresAt } =
+      await this.authService.login(dto, userAgent);
+    res.cookie('refresh_token', refreshToken, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      path: '/auth',
+      expires: refreshExpiresAt,
+    });
+
+    return { accessToken };
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('/me')
+  async me(@CurrentUser() user: { id: string }) {
+    return await this.authService.me(user.id);
+  }
+
+  @Post('/refresh')
+  @HttpCode(200)
+  async refresh(
+    @Req() req: Request,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    const token = req.cookies?.refresh_token;
+    if (!token) throw new UnauthorizedException();
+    const userAgent = req.headers['user-agent'];
+    const { accessToken, refreshToken, refreshExpiresAt } =
+      await this.tokenService.rotate(token, userAgent);
+    res.cookie('refresh_token', refreshToken, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      path: '/auth',
+      expires: refreshExpiresAt,
+    });
+    return { accessToken };
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Post('/logout')
+  @HttpCode(200)
+  async logout(@Req() req: Request, @Res({ passthrough: true }) res: Response) {
+    const token = req.cookies.refresh_token;
+    if (token) await this.tokenService.revokeByRawToken(token);
+    res.clearCookie('refresh_token', {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      path: '/auth',
+    });
+    return {
+      message: 'User has been logout',
+    };
   }
 }

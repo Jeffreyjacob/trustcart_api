@@ -1,0 +1,53 @@
+import { Processor, WorkerHost } from '@nestjs/bullmq';
+import { MAIL_QUEUE } from './mail.constant.js';
+import { MailService } from './mail.service.js';
+import { Job } from 'bullmq';
+import { MailJob, MailPayloadMap, MailType } from './mail.type.js';
+import { PrismaService } from '../../infra/database/prisma.service.js';
+import { OutboxStatus } from '../../../generated/prisma/enums.js';
+import { Prisma } from '../../../generated/prisma/client.js';
+
+type Handlers = {
+  [K in MailType]: (payload: MailPayloadMap[K]) => Promise<void>;
+};
+
+@Processor(MAIL_QUEUE)
+export class MailProcessor extends WorkerHost {
+  private readonly handlers: Handlers = {
+    [MailType.VerifyEmail]: (p) =>
+      this.mail.sendVerificationEmail(p.to, p.token),
+    [MailType.ResetPasswordEmail]: (p) =>
+      this.mail.sendPasswordResetEmail(p.to, p.token),
+  };
+  constructor(
+    private readonly mail: MailService,
+    private readonly prisma: PrismaService,
+  ) {
+    super();
+  }
+
+  async process(job: Job<MailJob>): Promise<any> {
+    const outBoxId = job.data.outBoxId;
+
+    const outBox = await this.prisma.outboxEvent.findUnique({
+      where: { id: outBoxId },
+    });
+
+    if (!outBox) return;
+    if (outBox.status === OutboxStatus.SENT) return;
+    const type = outBox.type as MailType;
+    const handler = this.handlers[type];
+    if (!handler) throw new Error(`Unknown outbox type: ${outBox.type}`);
+
+    await (handler as (payload: unknown) => Promise<void>)(outBox.payload);
+
+    await this.prisma.outboxEvent.update({
+      where: { id: outBox.id },
+      data: {
+        status: OutboxStatus.SENT,
+        processedAt: new Date(),
+        payload: Prisma.DbNull,
+      },
+    });
+  }
+}

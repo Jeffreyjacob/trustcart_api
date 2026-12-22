@@ -6,6 +6,8 @@ import { validate } from './config/env.validator.js';
 import { DatabaseModule } from './infra/database/prisma.module.js';
 import { RedisModule } from './infra/redis/redis.module.js';
 import { AuthModule } from './modules/authentication/auth.module.js';
+import { MailModule } from './modules/mails/mail.module.js';
+import { QueueModule } from './infra/queue/queue.module.js';
 
 @Global()
 @Module({
@@ -14,6 +16,7 @@ import { AuthModule } from './modules/authentication/auth.module.js';
     DatabaseModule,
     RedisModule,
     AuthModule,
+    QueueModule,
   ],
   controllers: [AppController],
   providers: [AppService],

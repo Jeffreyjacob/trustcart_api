@@ -45,6 +45,12 @@ enum AuthTokenType {
   PASSWORD_RESET
 }
 
+enum OutboxStatus {
+  PENDING
+  SENT
+  FAILED
+}
+
 model User {
   id              String    @id @default(uuid())
   name            String
@@ -89,6 +95,20 @@ model RefreshToken {
 
   @@index([userId])
   @@index([familyId])
+}
+
+model OutboxEvent {
+  id           String   @id @default(uuid())
+  type         String
+  payload      Json?
+  status       OutboxStatus   @default(PENDING)
+  attempts     Int
+  lastError    String?
+  createdAt    DateTime       @default(now())
+  processedAt  DateTime?   
+
+
+  @@index([status,createdAt])
 }
 
 model Store {

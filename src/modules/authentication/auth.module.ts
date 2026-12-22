@@ -6,6 +6,7 @@ import { JwtModule } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
 import { TokenService } from './auth.token.service.js';
 import { APP_GUARD } from '@nestjs/core';
+import { MailModule } from '../mails/mail.module.js';
 
 @Module({
   imports: [
@@ -22,6 +23,7 @@ import { APP_GUARD } from '@nestjs/core';
         verifyOptions: { algorithms: ['HS256'] },
       }),
     }),
+    MailModule,
   ],
   controllers: [AuthController],
   providers: [AuthService, TokenService],

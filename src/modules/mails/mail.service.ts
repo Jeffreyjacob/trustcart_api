@@ -1,0 +1,43 @@
+import { Injectable } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import nodemailer, { type Transporter } from 'nodemailer';
+import {
+  EmailContent,
+  passwordResetEmail,
+  verificationEmail,
+} from './templates/email-templates.js';
+
+@Injectable()
+export class MailService {
+  private readonly transporter: Transporter;
+  private readonly from: string;
+  private readonly frontendUrl: string;
+
+  constructor(config: ConfigService) {
+    const user = config.get<string>('SMTP_USER');
+    const pass = config.get<string>('SMTP_PASSWORD');
+
+    this.transporter = nodemailer.createTransport({
+      host: config.getOrThrow<string>('SMTP_HOST'),
+      port: config.getOrThrow<number>('SMTP_PORT'),
+      secure: false,
+      auth: user && pass ? { user, pass } : undefined,
+    });
+    this.from = config.getOrThrow<string>('MAIL_FROM');
+    this.frontendUrl = config.getOrThrow<string>('FRONTEND_URL');
+  }
+
+  async sendVerificationEmail(to: string, token: string) {
+    const link = `${this.frontendUrl}/verify-email?token${encodeURIComponent(token)}`;
+    await this.send(to, verificationEmail(link));
+  }
+
+  async sendPasswordResetEmail(to: string, token: string) {
+    const link = `${this.frontendUrl}/reset-password?token=${encodeURIComponent(token)}`;
+    await this.send(to, passwordResetEmail(link));
+  }
+
+  private async send(to: string, mail: EmailContent) {
+    await this.transporter.sendMail({ from: this.from, to, ...mail });
+  }
+}
