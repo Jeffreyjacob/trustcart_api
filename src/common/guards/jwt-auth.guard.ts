@@ -21,6 +21,7 @@ type AccessTokenPayload = {
 
 export interface AuthenticatedRequest extends Request {
   user: { id: string; role: UserRole; sid: string };
+  store?: { id: string };
 }
 
 @Injectable()
