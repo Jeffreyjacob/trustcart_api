@@ -18,6 +18,8 @@ import type { Request, Response } from 'express';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard.js';
 import { CurrentUser } from '../../common/decorators/current-user.decorator.js';
 import { TokenService } from './auth.token.service.js';
+import { ForgetPasswordDto } from './dto/forgetPassword.js';
+import { ResetPasswordDto } from './dto/reset-password.js';
 
 @Controller('auth')
 export class AuthController {
@@ -99,5 +101,23 @@ export class AuthController {
     return {
       message: 'User has been logout',
     };
+  }
+
+  @Post('/forget-password')
+  @HttpCode(200)
+  async forgetPassword(@Body() dto: ForgetPasswordDto) {
+    return this.authService.forgetPassword(dto.email);
+  }
+
+  @Post('/resend-verification')
+  @HttpCode(200)
+  async resendVerification(@Body() dto: ForgetPasswordDto) {
+    return this.authService.resendVerification(dto.email);
+  }
+
+  @Post('/reset-password')
+  @HttpCode(200)
+  async resetPassword(@Body() dto: ResetPasswordDto) {
+    return this.authService.resetPassword(dto);
   }
 }

@@ -1,9 +1,9 @@
 import { InjectQueue } from '@nestjs/bullmq';
 import { Injectable, Logger } from '@nestjs/common';
 import { MAIL_QUEUE } from './mail.constant.js';
-import { Prisma } from '../../../generated/prisma/client.js';
 import { MailJob, MailPayloadMap, MailType } from './mail.type.js';
 import { Queue } from 'bullmq';
+import { Prisma } from '../../generated/prisma/client.js';
 
 @Injectable()
 export class OutboxService {

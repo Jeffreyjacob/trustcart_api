@@ -28,7 +28,7 @@ export class MailService {
   }
 
   async sendVerificationEmail(to: string, token: string) {
-    const link = `${this.frontendUrl}/verify-email?token${encodeURIComponent(token)}`;
+    const link = `${this.frontendUrl}/verify-email?token=${encodeURIComponent(token)}`;
     await this.send(to, verificationEmail(link));
   }
 

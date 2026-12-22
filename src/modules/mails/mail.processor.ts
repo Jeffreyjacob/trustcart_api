@@ -4,8 +4,8 @@ import { MailService } from './mail.service.js';
 import { Job } from 'bullmq';
 import { MailJob, MailPayloadMap, MailType } from './mail.type.js';
 import { PrismaService } from '../../infra/database/prisma.service.js';
-import { OutboxStatus } from '../../../generated/prisma/enums.js';
-import { Prisma } from '../../../generated/prisma/client.js';
+import { OutboxStatus } from '../../generated/prisma/enums.js';
+import { Prisma } from '../../generated/prisma/client.js';
 
 type Handlers = {
   [K in MailType]: (payload: MailPayloadMap[K]) => Promise<void>;

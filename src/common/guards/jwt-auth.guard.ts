@@ -6,13 +6,12 @@ import {
   Logger,
   UnauthorizedException,
 } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
 import { Request } from 'express';
 import { JwtService } from '@nestjs/jwt';
-import { UserRole } from '../../../generated/prisma/enums.js';
 import { REDIS } from '../../infra/redis/redis.constant.js';
 import { Redis } from 'ioredis';
 import { revokedSessionKey } from '../utils/redis-key.js';
+import { UserRole } from '../../generated/prisma/enums.js';
 
 type AccessTokenPayload = {
   sub: string;

@@ -15,12 +15,13 @@ import {
   generateToken,
   hashToken,
 } from '../../common/utils/auth.token.utils.js';
-import { AuthTokenType } from '../../../generated/prisma/enums.js';
-import { Prisma } from '../../../generated/prisma/client.js';
 import { LoginDto } from './dto/loginUser.js';
 import { TokenService } from './auth.token.service.js';
 import { OutboxService } from '../mails/outbox.service.js';
 import { MailType } from '../mails/mail.type.js';
+import { AuthTokenType } from '../../generated/prisma/enums.js';
+import { Prisma } from '../../generated/prisma/client.js';
+import { ResetPasswordDto } from './dto/reset-password.js';
 
 const EMAIL_VERIFICATION_TTL_MS = 60 * 60 * 1000;
 const PASSWORD_RESET_TTL_MS = 30 * 60 * 1000;
@@ -163,7 +164,13 @@ export class AuthService {
     refreshExpiresAt: Date;
   }> {
     const user = await this.prisma.user.findUnique({
-      where: { email: dto.password },
+      where: { email: dto.email },
+      select: {
+        id: true,
+        role: true,
+        emailVerified: true,
+        passwordHash: true,
+      },
     });
 
     const hashPassword = user?.passwordHash ?? (await this.dummyHash);
@@ -262,7 +269,9 @@ export class AuthService {
 
     await this.outBox.dispatch(event.id);
 
-    return GenericMessage;
+    return {
+      message: GenericMessage,
+    };
   }
 
   async forgetPassword(email: string) {
@@ -322,13 +331,15 @@ export class AuthService {
 
     await this.outBox.dispatch(event.id);
 
-    return GenericMessage;
+    return {
+      message: GenericMessage,
+    };
   }
 
-  async resetPassword(resetToken: string, newPassword: string) {
+  async resetPassword(data: ResetPasswordDto) {
     const reset = await this.prisma.authToken.findFirst({
       where: {
-        tokenHash: hashToken(resetToken),
+        tokenHash: hashToken(data.token),
         type: AuthTokenType.PASSWORD_RESET,
         expiresAt: { gt: new Date() },
         usedAt: null,
@@ -337,14 +348,14 @@ export class AuthService {
 
     if (!reset) throw new BadRequestException('Invalid or expires Token');
 
-    const hashPassword = await argon2.hash(newPassword, {
+    const hashPassword = await argon2.hash(data.password, {
       type: argon2.argon2id,
     });
 
     const user = await this.prisma.$transaction(async (tx) => {
       const claimed = await tx.authToken.updateMany({
         where: {
-          tokenHash: hashToken(resetToken),
+          tokenHash: hashToken(data.token),
           type: AuthTokenType.PASSWORD_RESET,
           expiresAt: { gt: new Date() },
           usedAt: null,
