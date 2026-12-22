@@ -8,6 +8,8 @@ import { RedisModule } from './infra/redis/redis.module.js';
 import { AuthModule } from './modules/authentication/auth.module.js';
 import { ScheduleModule } from '@nestjs/schedule';
 import { QueueModule } from './infra/queue/queue.module.js';
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import { APP_GUARD } from '@nestjs/core';
 
 @Global()
 @Module({
@@ -18,8 +20,9 @@ import { QueueModule } from './infra/queue/queue.module.js';
     RedisModule,
     AuthModule,
     QueueModule,
+    ThrottlerModule.forRoot([{ ttl: 60_000, limit: 100 }]),
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService, { provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
 export class AppModule {}

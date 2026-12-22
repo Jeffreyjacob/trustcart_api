@@ -3,9 +3,15 @@ import { AppModule } from './app.module.js';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import { ValidationPipe } from '@nestjs/common';
+import { NestExpressApplication } from '@nestjs/platform-express';
+import { ConfigService } from '@nestjs/config';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
+  const config = app.get(ConfigService);
+  if (config.get('NODE_ENV') === 'production') {
+    app.set('trust proxy', 1);
+  }
   app.use(helmet());
   app.use(cookieParser());
   app.enableCors({

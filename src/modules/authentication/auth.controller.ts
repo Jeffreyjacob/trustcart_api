@@ -20,6 +20,7 @@ import { CurrentUser } from '../../common/decorators/current-user.decorator.js';
 import { TokenService } from './auth.token.service.js';
 import { ForgetPasswordDto } from './dto/forgetPassword.js';
 import { ResetPasswordDto } from './dto/reset-password.js';
+import { Throttle } from '@nestjs/throttler';
 
 @Controller('auth')
 export class AuthController {
@@ -28,6 +29,7 @@ export class AuthController {
     private readonly tokenService: TokenService,
   ) {}
 
+  @Throttle({ default: { limit: 10, ttl: 60 * 60 * 1000 } })
   @Post('/create')
   async createUser(@Body() dto: CreateUserDto) {
     return await this.authService.createUser(dto);
@@ -39,6 +41,7 @@ export class AuthController {
     return await this.authService.verifyUser(dto.token);
   }
 
+  @Throttle({ default: { limit: 10, ttl: 15 * 60 * 1000 } })
   @Post('/login')
   @HttpCode(200)
   async login(
@@ -65,6 +68,7 @@ export class AuthController {
     return await this.authService.me(user.id);
   }
 
+  @Throttle({ default: { limit: 30, ttl: 15 * 60 * 1000 } })
   @Post('/refresh')
   @HttpCode(200)
   async refresh(
@@ -103,18 +107,21 @@ export class AuthController {
     };
   }
 
+  @Throttle({ default: { limit: 5, ttl: 15 * 60 * 1000 } })
   @Post('/forget-password')
   @HttpCode(200)
   async forgetPassword(@Body() dto: ForgetPasswordDto) {
     return this.authService.forgetPassword(dto.email);
   }
 
+  @Throttle({ default: { limit: 5, ttl: 15 * 60 * 1000 } })
   @Post('/resend-verification')
   @HttpCode(200)
   async resendVerification(@Body() dto: ForgetPasswordDto) {
     return this.authService.resendVerification(dto.email);
   }
 
+  @Throttle({ default: { limit: 10, ttl: 15 * 60 * 1000 } })
   @Post('/reset-password')
   @HttpCode(200)
   async resetPassword(@Body() dto: ResetPasswordDto) {
