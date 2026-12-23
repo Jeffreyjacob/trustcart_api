@@ -47,7 +47,7 @@ type LayoutInput = {
   footerNote: string;
 };
 
-function layout(i: LayoutInput): string {
+export function layout(i: LayoutInput): string {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -131,5 +131,51 @@ export function passwordResetEmail(link: string): EmailContent {
         "Didn't ask for this? You can safely ignore this email and your password will stay the same.",
     }),
     text: `Reset your Trustcart password: ${link}\n\nThis link expires in 30 minutes and works once. If you didn't ask for this, ignore this email.`,
+  };
+}
+
+export function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+type StoreCreatedInput = {
+  sellerName: string;
+  storeName: string;
+  storeUrl: string;
+  dashboardUrl: string;
+};
+
+export function storeCreatedEmail(input: StoreCreatedInput): EmailContent {
+  const seller = escapeHtml(input.sellerName);
+  const store = escapeHtml(input.storeName);
+  const LI = `margin:0 0 8px;font-size:15px;line-height:1.6;color:${BRAND.ink};`;
+
+  return {
+    // Subjects are plain text, so no HTML escaping, but strip line breaks
+    subject: `${input.storeName.replace(/[\r\n]+/g, ' ')} is ready on Trustcart`,
+    html: layout({
+      preheader: `Your store ${store} has been created. Here's what to do next.`,
+      title: 'Your store is ready',
+      bodyHtml: `
+        <p style="${P}">Hi ${seller},</p>
+        <p style="${P}">Your store <strong>${store}</strong> has been created on Trustcart. This is your store link:</p>
+        <p style="${P}"><a href="${input.storeUrl}" style="color:${BRAND.accent};font-weight:600;word-break:break-all;">${input.storeUrl}</a></p>
+        <p style="${P}">To start selling:</p>
+        <ul style="margin:0 0 12px;padding-left:20px;">
+          <li style="${LI}">Add your bank account so you can receive payouts</li>
+          <li style="${LI}">Add your products with photos, prices and stock</li>
+          <li style="${LI}">Publish them, then share your link with customers</li>
+        </ul>`,
+      buttonLabel: 'Go to my dashboard',
+      link: input.dashboardUrl,
+      footerNote:
+        "You're receiving this because you created a store on Trustcart.",
+    }),
+    text: `Hi ${input.sellerName},\n\nYour store "${input.storeName}" has been created on Trustcart.\n\nYour store link: ${input.storeUrl}\n\nNext steps:\n- Add your bank account so you can receive payouts\n- Add your products with photos, prices and stock\n- Publish them, then share your link with customers\n\nDashboard: ${input.dashboardUrl}`,
   };
 }

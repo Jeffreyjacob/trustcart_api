@@ -4,6 +4,7 @@ import nodemailer, { type Transporter } from 'nodemailer';
 import {
   EmailContent,
   passwordResetEmail,
+  storeCreatedEmail,
   verificationEmail,
 } from './templates/email-templates.js';
 
@@ -35,6 +36,24 @@ export class MailService {
   async sendPasswordResetEmail(to: string, token: string) {
     const link = `${this.frontendUrl}/reset-password?token=${encodeURIComponent(token)}`;
     await this.send(to, passwordResetEmail(link));
+  }
+
+  async sendCreateStoreEmail(
+    to: string,
+    storeName: string,
+    name: string,
+    slug: string,
+  ) {
+    const storeUrl = `${this.frontendUrl}/${encodeURIComponent(slug)}`;
+    await this.send(
+      to,
+      storeCreatedEmail({
+        sellerName: name,
+        storeUrl,
+        dashboardUrl: `${this.frontendUrl}/dashboard`,
+        storeName,
+      }),
+    );
   }
 
   private async send(to: string, mail: EmailContent) {

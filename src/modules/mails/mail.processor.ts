@@ -18,6 +18,8 @@ export class MailProcessor extends WorkerHost {
       this.mail.sendVerificationEmail(p.to, p.token),
     [MailType.ResetPasswordEmail]: (p) =>
       this.mail.sendPasswordResetEmail(p.to, p.token),
+    [MailType.CreateStore]: (p) =>
+      this.mail.sendCreateStoreEmail(p.to, p.storeName, p.name, p.slug),
   };
   constructor(
     private readonly mail: MailService,
