@@ -38,7 +38,7 @@ export type ProductMinAggregateOutputType = {
   id: string | null
   storeId: string | null
   name: string | null
-  descrition: string | null
+  description: string | null
   priceKobo: number | null
   status: $Enums.ProductStatus | null
   createdAt: Date | null
@@ -49,7 +49,7 @@ export type ProductMaxAggregateOutputType = {
   id: string | null
   storeId: string | null
   name: string | null
-  descrition: string | null
+  description: string | null
   priceKobo: number | null
   status: $Enums.ProductStatus | null
   createdAt: Date | null
@@ -60,7 +60,7 @@ export type ProductCountAggregateOutputType = {
   id: number
   storeId: number
   name: number
-  descrition: number
+  description: number
   priceKobo: number
   status: number
   createdAt: number
@@ -81,7 +81,7 @@ export type ProductMinAggregateInputType = {
   id?: true
   storeId?: true
   name?: true
-  descrition?: true
+  description?: true
   priceKobo?: true
   status?: true
   createdAt?: true
@@ -92,7 +92,7 @@ export type ProductMaxAggregateInputType = {
   id?: true
   storeId?: true
   name?: true
-  descrition?: true
+  description?: true
   priceKobo?: true
   status?: true
   createdAt?: true
@@ -103,7 +103,7 @@ export type ProductCountAggregateInputType = {
   id?: true
   storeId?: true
   name?: true
-  descrition?: true
+  description?: true
   priceKobo?: true
   status?: true
   createdAt?: true
@@ -201,7 +201,7 @@ export type ProductGroupByOutputType = {
   id: string
   storeId: string
   name: string
-  descrition: string | null
+  description: string | null
   priceKobo: number
   status: $Enums.ProductStatus
   createdAt: Date
@@ -235,7 +235,7 @@ export type ProductWhereInput = {
   id?: Prisma.StringFilter<"Product"> | string
   storeId?: Prisma.StringFilter<"Product"> | string
   name?: Prisma.StringFilter<"Product"> | string
-  descrition?: Prisma.StringNullableFilter<"Product"> | string | null
+  description?: Prisma.StringNullableFilter<"Product"> | string | null
   priceKobo?: Prisma.IntFilter<"Product"> | number
   status?: Prisma.EnumProductStatusFilter<"Product"> | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
@@ -249,7 +249,7 @@ export type ProductOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   storeId?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  descrition?: Prisma.SortOrderInput | Prisma.SortOrder
+  description?: Prisma.SortOrderInput | Prisma.SortOrder
   priceKobo?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -266,7 +266,7 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ProductWhereInput | Prisma.ProductWhereInput[]
   storeId?: Prisma.StringFilter<"Product"> | string
   name?: Prisma.StringFilter<"Product"> | string
-  descrition?: Prisma.StringNullableFilter<"Product"> | string | null
+  description?: Prisma.StringNullableFilter<"Product"> | string | null
   priceKobo?: Prisma.IntFilter<"Product"> | number
   status?: Prisma.EnumProductStatusFilter<"Product"> | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
@@ -280,7 +280,7 @@ export type ProductOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   storeId?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  descrition?: Prisma.SortOrderInput | Prisma.SortOrder
+  description?: Prisma.SortOrderInput | Prisma.SortOrder
   priceKobo?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -299,7 +299,7 @@ export type ProductScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Product"> | string
   storeId?: Prisma.StringWithAggregatesFilter<"Product"> | string
   name?: Prisma.StringWithAggregatesFilter<"Product"> | string
-  descrition?: Prisma.StringNullableWithAggregatesFilter<"Product"> | string | null
+  description?: Prisma.StringNullableWithAggregatesFilter<"Product"> | string | null
   priceKobo?: Prisma.IntWithAggregatesFilter<"Product"> | number
   status?: Prisma.EnumProductStatusWithAggregatesFilter<"Product"> | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Product"> | Date | string
@@ -309,7 +309,7 @@ export type ProductScalarWhereWithAggregatesInput = {
 export type ProductCreateInput = {
   id?: string
   name: string
-  descrition?: string | null
+  description?: string | null
   priceKobo: number
   status?: $Enums.ProductStatus
   createdAt?: Date | string
@@ -323,7 +323,7 @@ export type ProductUncheckedCreateInput = {
   id?: string
   storeId: string
   name: string
-  descrition?: string | null
+  description?: string | null
   priceKobo: number
   status?: $Enums.ProductStatus
   createdAt?: Date | string
@@ -335,7 +335,7 @@ export type ProductUncheckedCreateInput = {
 export type ProductUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  descrition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priceKobo?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -349,7 +349,7 @@ export type ProductUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   storeId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  descrition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priceKobo?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -362,7 +362,7 @@ export type ProductCreateManyInput = {
   id?: string
   storeId: string
   name: string
-  descrition?: string | null
+  description?: string | null
   priceKobo: number
   status?: $Enums.ProductStatus
   createdAt?: Date | string
@@ -372,7 +372,7 @@ export type ProductCreateManyInput = {
 export type ProductUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  descrition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priceKobo?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -383,7 +383,7 @@ export type ProductUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   storeId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  descrition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priceKobo?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -404,7 +404,7 @@ export type ProductCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   storeId?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  descrition?: Prisma.SortOrder
+  description?: Prisma.SortOrder
   priceKobo?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -419,7 +419,7 @@ export type ProductMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   storeId?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  descrition?: Prisma.SortOrder
+  description?: Prisma.SortOrder
   priceKobo?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -430,7 +430,7 @@ export type ProductMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   storeId?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  descrition?: Prisma.SortOrder
+  description?: Prisma.SortOrder
   priceKobo?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -523,7 +523,7 @@ export type ProductUpdateOneRequiredWithoutVariantsNestedInput = {
 export type ProductCreateWithoutStoreInput = {
   id?: string
   name: string
-  descrition?: string | null
+  description?: string | null
   priceKobo: number
   status?: $Enums.ProductStatus
   createdAt?: Date | string
@@ -535,7 +535,7 @@ export type ProductCreateWithoutStoreInput = {
 export type ProductUncheckedCreateWithoutStoreInput = {
   id?: string
   name: string
-  descrition?: string | null
+  description?: string | null
   priceKobo: number
   status?: $Enums.ProductStatus
   createdAt?: Date | string
@@ -577,7 +577,7 @@ export type ProductScalarWhereInput = {
   id?: Prisma.StringFilter<"Product"> | string
   storeId?: Prisma.StringFilter<"Product"> | string
   name?: Prisma.StringFilter<"Product"> | string
-  descrition?: Prisma.StringNullableFilter<"Product"> | string | null
+  description?: Prisma.StringNullableFilter<"Product"> | string | null
   priceKobo?: Prisma.IntFilter<"Product"> | number
   status?: Prisma.EnumProductStatusFilter<"Product"> | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
@@ -587,7 +587,7 @@ export type ProductScalarWhereInput = {
 export type ProductCreateWithoutImagesInput = {
   id?: string
   name: string
-  descrition?: string | null
+  description?: string | null
   priceKobo: number
   status?: $Enums.ProductStatus
   createdAt?: Date | string
@@ -600,7 +600,7 @@ export type ProductUncheckedCreateWithoutImagesInput = {
   id?: string
   storeId: string
   name: string
-  descrition?: string | null
+  description?: string | null
   priceKobo: number
   status?: $Enums.ProductStatus
   createdAt?: Date | string
@@ -627,7 +627,7 @@ export type ProductUpdateToOneWithWhereWithoutImagesInput = {
 export type ProductUpdateWithoutImagesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  descrition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priceKobo?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -640,7 +640,7 @@ export type ProductUncheckedUpdateWithoutImagesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   storeId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  descrition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priceKobo?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -651,7 +651,7 @@ export type ProductUncheckedUpdateWithoutImagesInput = {
 export type ProductCreateWithoutVariantsInput = {
   id?: string
   name: string
-  descrition?: string | null
+  description?: string | null
   priceKobo: number
   status?: $Enums.ProductStatus
   createdAt?: Date | string
@@ -664,7 +664,7 @@ export type ProductUncheckedCreateWithoutVariantsInput = {
   id?: string
   storeId: string
   name: string
-  descrition?: string | null
+  description?: string | null
   priceKobo: number
   status?: $Enums.ProductStatus
   createdAt?: Date | string
@@ -691,7 +691,7 @@ export type ProductUpdateToOneWithWhereWithoutVariantsInput = {
 export type ProductUpdateWithoutVariantsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  descrition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priceKobo?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -704,7 +704,7 @@ export type ProductUncheckedUpdateWithoutVariantsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   storeId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  descrition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priceKobo?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -715,7 +715,7 @@ export type ProductUncheckedUpdateWithoutVariantsInput = {
 export type ProductCreateManyStoreInput = {
   id?: string
   name: string
-  descrition?: string | null
+  description?: string | null
   priceKobo: number
   status?: $Enums.ProductStatus
   createdAt?: Date | string
@@ -725,7 +725,7 @@ export type ProductCreateManyStoreInput = {
 export type ProductUpdateWithoutStoreInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  descrition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priceKobo?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -737,7 +737,7 @@ export type ProductUpdateWithoutStoreInput = {
 export type ProductUncheckedUpdateWithoutStoreInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  descrition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priceKobo?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -749,7 +749,7 @@ export type ProductUncheckedUpdateWithoutStoreInput = {
 export type ProductUncheckedUpdateManyWithoutStoreInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  descrition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priceKobo?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -800,7 +800,7 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   id?: boolean
   storeId?: boolean
   name?: boolean
-  descrition?: boolean
+  description?: boolean
   priceKobo?: boolean
   status?: boolean
   createdAt?: boolean
@@ -815,7 +815,7 @@ export type ProductSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   id?: boolean
   storeId?: boolean
   name?: boolean
-  descrition?: boolean
+  description?: boolean
   priceKobo?: boolean
   status?: boolean
   createdAt?: boolean
@@ -827,7 +827,7 @@ export type ProductSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   id?: boolean
   storeId?: boolean
   name?: boolean
-  descrition?: boolean
+  description?: boolean
   priceKobo?: boolean
   status?: boolean
   createdAt?: boolean
@@ -839,14 +839,14 @@ export type ProductSelectScalar = {
   id?: boolean
   storeId?: boolean
   name?: boolean
-  descrition?: boolean
+  description?: boolean
   priceKobo?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "storeId" | "name" | "descrition" | "priceKobo" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
+export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "storeId" | "name" | "description" | "priceKobo" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
 export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   store?: boolean | Prisma.StoreDefaultArgs<ExtArgs>
   images?: boolean | Prisma.Product$imagesArgs<ExtArgs>
@@ -871,7 +871,7 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     id: string
     storeId: string
     name: string
-    descrition: string | null
+    description: string | null
     priceKobo: number
     status: $Enums.ProductStatus
     createdAt: Date
@@ -1305,7 +1305,7 @@ export interface ProductFieldRefs {
   readonly id: Prisma.FieldRef<"Product", 'String'>
   readonly storeId: Prisma.FieldRef<"Product", 'String'>
   readonly name: Prisma.FieldRef<"Product", 'String'>
-  readonly descrition: Prisma.FieldRef<"Product", 'String'>
+  readonly description: Prisma.FieldRef<"Product", 'String'>
   readonly priceKobo: Prisma.FieldRef<"Product", 'Int'>
   readonly status: Prisma.FieldRef<"Product", 'ProductStatus'>
   readonly createdAt: Prisma.FieldRef<"Product", 'DateTime'>

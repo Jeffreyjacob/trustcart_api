@@ -1442,7 +1442,7 @@ export const ProductScalarFieldEnum = {
   id: 'id',
   storeId: 'storeId',
   name: 'name',
-  descrition: 'descrition',
+  description: 'description',
   priceKobo: 'priceKobo',
   status: 'status',
   createdAt: 'createdAt',

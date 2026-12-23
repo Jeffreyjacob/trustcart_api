@@ -21,6 +21,7 @@ enum ProductStatus {
   DRAFT
   PUBLISHED
   HIDDEN
+  ARCHIVED
 }
 
 enum HoldStatus {
@@ -143,7 +144,7 @@ model Product {
   id         String        @id @default(uuid())
   storeId    String
   name       String
-  descrition String?
+  description String?
   priceKobo  Int
   status     ProductStatus @default(DRAFT)
   createdAt  DateTime      @default(now())
