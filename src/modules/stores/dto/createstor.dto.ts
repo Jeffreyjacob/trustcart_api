@@ -1,5 +1,5 @@
 import { Transform } from 'class-transformer';
-import { lowerTrim, normalizeNgPhone, trim } from '../store.transforms.js';
+import { normalizeNgPhone } from '../store.transforms.js';
 import {
   IsNotIn,
   IsOptional,
@@ -13,6 +13,7 @@ import {
   RESERVED_SLUGS,
   SLUG_REGEX,
 } from '../store.constants.js';
+import { lowerTrim, trim } from '../../../common/transforms/trim.js';
 
 export class CreateStoreDto {
   @Transform(trim)

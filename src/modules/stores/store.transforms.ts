@@ -1,9 +1,3 @@
-export const trim = ({ value }: { value: unknown }) =>
-  typeof value === 'string' ? value.trim() : value;
-
-export const lowerTrim = ({ value }: { value: unknown }) =>
-  typeof value === 'string' ? value.trim().toLowerCase() : value;
-
 export const normalizeNgPhone = ({ value }: { value: unknown }) => {
   if (typeof value !== 'string') return value;
   const cleaned = value.replace(/[\s\-()]/g, '');
