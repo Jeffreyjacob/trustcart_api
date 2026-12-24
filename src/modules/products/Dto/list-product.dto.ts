@@ -5,7 +5,7 @@ import { Type } from 'class-transformer';
 export class ListProductQueryDto {
   @IsOptional()
   @IsEnum(ProductStatus)
-  status?: string;
+  status?: ProductStatus;
 
   @IsOptional()
   @Type(() => Number)
