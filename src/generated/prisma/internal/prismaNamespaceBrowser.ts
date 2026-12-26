@@ -181,7 +181,7 @@ export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeo
 export const ProductImageScalarFieldEnum = {
   id: 'id',
   productId: 'productId',
-  key: 'key',
+  publicId: 'publicId',
   url: 'url',
   position: 'position'
 } as const

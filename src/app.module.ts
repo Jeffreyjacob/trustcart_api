@@ -11,6 +11,8 @@ import { QueueModule } from './infra/queue/queue.module.js';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { APP_GUARD } from '@nestjs/core';
 import { StoreModule } from './modules/stores/store.module.js';
+import { ProductModule } from './modules/products/product.module.js';
+import { CloudinaryModule } from './infra/cloudinary/cloudinary.module.js';
 
 @Global()
 @Module({
@@ -23,6 +25,8 @@ import { StoreModule } from './modules/stores/store.module.js';
     QueueModule,
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 100 }]),
     StoreModule,
+    ProductModule,
+    CloudinaryModule,
   ],
   controllers: [AppController],
   providers: [AppService, { provide: APP_GUARD, useClass: ThrottlerGuard }],

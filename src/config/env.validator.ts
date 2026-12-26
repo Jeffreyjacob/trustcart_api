@@ -79,6 +79,18 @@ class EnvironmentVariables {
   @IsInt()
   @Min(1)
   REFRESH_TTL_DAYS!: number;
+
+  @IsString()
+  @IsNotEmpty()
+  CLOUDINARY_CLOUD_NAME!: string;
+
+  @IsString()
+  @IsNotEmpty()
+  CLOUDINARY_API_KEY!: string;
+
+  @IsString()
+  @IsNotEmpty()
+  CLOUDINARY_API_SECRET!: string;
 }
 
 export function validate(config: Record<string, unknown>) {

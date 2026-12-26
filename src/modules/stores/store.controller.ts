@@ -17,12 +17,13 @@ import { StoreGuard } from '../../common/guards/store.guard.js';
 import { CurrentStore } from '../../common/decorators/current-store.decorator.js';
 import { UpdateStoreDto } from './dto/updatestore.dto.js';
 import { SlugQueryDto } from './dto/slug-query.dto.js';
+import { RolesGuard } from '../../common/guards/role.guard.js';
 
 @Controller('store')
 export class StoreController {
   constructor(private readonly storeService: StoreService) {}
 
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles([UserRole.SELLER])
   @Post('/create')
   async create(
@@ -32,14 +33,14 @@ export class StoreController {
     return this.storeService.createStore(user.id, data);
   }
 
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles([UserRole.SELLER])
   @Get()
   async findMine(@CurrentUser() user: { id: string }) {
     return this.storeService.findMine(user.id);
   }
 
-  @UseGuards(JwtAuthGuard, StoreGuard)
+  @UseGuards(JwtAuthGuard, RolesGuard, StoreGuard)
   @Roles([UserRole.SELLER])
   @Patch()
   async update(
@@ -50,7 +51,7 @@ export class StoreController {
     return this.storeService.update(user.id, store.id, dto);
   }
 
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles([UserRole.SELLER])
   @Get('/available-slug')
   async isSlugAvailable(@Query() query: SlugQueryDto) {

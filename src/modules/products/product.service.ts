@@ -42,7 +42,7 @@ const ALLOWED_TRANSITIONS: Record<ProductStatus, ProductStatus[]> = {
   [ProductStatus.ARCHIVED]: [],
 };
 
-function isPrismaError(error: unknown, code: string): boolean {
+export function isPrismaError(error: unknown, code: string): boolean {
   return (
     error instanceof Prisma.PrismaClientKnownRequestError && error.code === code
   );
