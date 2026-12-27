@@ -30,6 +30,7 @@ export type ProductStatus = (typeof ProductStatus)[keyof typeof ProductStatus]
 export const HoldStatus = {
   ACTIVE: 'ACTIVE',
   CONSUMED: 'CONSUMED',
+  EXPIRED: 'EXPIRED',
   RELEASED: 'RELEASED'
 } as const
 
@@ -39,6 +40,7 @@ export type HoldStatus = (typeof HoldStatus)[keyof typeof HoldStatus]
 export const OrderStatus = {
   PENDING: 'PENDING',
   PAID: 'PAID',
+  SHIPPED: 'SHIPPED',
   DELIVERED: 'DELIVERED',
   COMPLETED: 'COMPLETED',
   DISPUTED: 'DISPUTED',

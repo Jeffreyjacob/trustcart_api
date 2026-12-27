@@ -27,12 +27,14 @@ enum ProductStatus {
 enum HoldStatus {
   ACTIVE
   CONSUMED
+  EXPIRED
   RELEASED
 }
 
 enum OrderStatus {
   PENDING
   PAID
+  SHIPPED
   DELIVERED
   COMPLETED
   DISPUTED
@@ -197,7 +199,11 @@ model Order {
   totalKobo         Int
   platformFeeKobo   Int
   paystackReference String?     @unique
-  trackingToken     String      @unique
+  trackingTokenHash String      @unique
+  idempotencyKey    String?
+  paidAt            DateTime?
+  cancelledAt       DateTime?
+  expiredAt         DateTime?
   shippedAt         DateTime?
   shipNote          String?
   shipPhotoUrl      String?
@@ -210,7 +216,9 @@ model Order {
   items OrderItem[]
   holds StockHold[]
 
+  @@unique([storeId,idempotencyKey])
   @@index([storeId, status])
+  @@index([storeId,createdAt])
 }
 
 model OrderItem {
@@ -226,6 +234,7 @@ model OrderItem {
   variant Variant @relation(fields: [variantId], references: [id])
 
   @@index([orderId])
+  @@index([variantId])
 }
 
 model StockHold {
@@ -241,4 +250,6 @@ model StockHold {
   variant Variant @relation(fields: [variantId], references: [id])
 
   @@index([status, expiresAt])
+  @@index([orderId])
+  @@index([variantId])
 }
