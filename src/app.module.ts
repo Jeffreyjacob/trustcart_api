@@ -13,6 +13,8 @@ import { APP_GUARD } from '@nestjs/core';
 import { StoreModule } from './modules/stores/store.module.js';
 import { ProductModule } from './modules/products/product.module.js';
 import { CloudinaryModule } from './infra/cloudinary/cloudinary.module.js';
+import { CacheModule } from './infra/cache/cache.module.js';
+import { PublicStoreModule } from './modules/public/public.module.js';
 
 @Global()
 @Module({
@@ -27,6 +29,8 @@ import { CloudinaryModule } from './infra/cloudinary/cloudinary.module.js';
     StoreModule,
     ProductModule,
     CloudinaryModule,
+    CacheModule,
+    PublicStoreModule,
   ],
   controllers: [AppController],
   providers: [AppService, { provide: APP_GUARD, useClass: ThrottlerGuard }],
