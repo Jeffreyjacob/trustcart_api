@@ -91,6 +91,10 @@ class EnvironmentVariables {
   @IsString()
   @IsNotEmpty()
   CLOUDINARY_API_SECRET!: string;
+
+  @IsString()
+  @IsNotEmpty()
+  PAYSTACK_SECRET_KEY!: string;
 }
 
 export function validate(config: Record<string, unknown>) {

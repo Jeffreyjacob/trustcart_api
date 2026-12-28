@@ -12,3 +12,7 @@ export function generateToken(): { raw: string; hash: string } {
     hash,
   };
 }
+
+export function OrderReference(orderId: string): string {
+  return `tc_${orderId}`;
+}

@@ -29,11 +29,13 @@ export type AggregateOrder = {
 export type OrderAvgAggregateOutputType = {
   totalKobo: number | null
   platformFeeKobo: number | null
+  paidAmountKobo: number | null
 }
 
 export type OrderSumAggregateOutputType = {
   totalKobo: number | null
   platformFeeKobo: number | null
+  paidAmountKobo: number | null
 }
 
 export type OrderMinAggregateOutputType = {
@@ -53,6 +55,8 @@ export type OrderMinAggregateOutputType = {
   trackingTokenHash: string | null
   idempotencyKey: string | null
   paidAt: Date | null
+  authorizationUrl: string | null
+  paidAmountKobo: number | null
   cancelledAt: Date | null
   expiredAt: Date | null
   shippedAt: Date | null
@@ -81,6 +85,8 @@ export type OrderMaxAggregateOutputType = {
   trackingTokenHash: string | null
   idempotencyKey: string | null
   paidAt: Date | null
+  authorizationUrl: string | null
+  paidAmountKobo: number | null
   cancelledAt: Date | null
   expiredAt: Date | null
   shippedAt: Date | null
@@ -109,6 +115,8 @@ export type OrderCountAggregateOutputType = {
   trackingTokenHash: number
   idempotencyKey: number
   paidAt: number
+  authorizationUrl: number
+  paidAmountKobo: number
   cancelledAt: number
   expiredAt: number
   shippedAt: number
@@ -125,11 +133,13 @@ export type OrderCountAggregateOutputType = {
 export type OrderAvgAggregateInputType = {
   totalKobo?: true
   platformFeeKobo?: true
+  paidAmountKobo?: true
 }
 
 export type OrderSumAggregateInputType = {
   totalKobo?: true
   platformFeeKobo?: true
+  paidAmountKobo?: true
 }
 
 export type OrderMinAggregateInputType = {
@@ -149,6 +159,8 @@ export type OrderMinAggregateInputType = {
   trackingTokenHash?: true
   idempotencyKey?: true
   paidAt?: true
+  authorizationUrl?: true
+  paidAmountKobo?: true
   cancelledAt?: true
   expiredAt?: true
   shippedAt?: true
@@ -177,6 +189,8 @@ export type OrderMaxAggregateInputType = {
   trackingTokenHash?: true
   idempotencyKey?: true
   paidAt?: true
+  authorizationUrl?: true
+  paidAmountKobo?: true
   cancelledAt?: true
   expiredAt?: true
   shippedAt?: true
@@ -205,6 +219,8 @@ export type OrderCountAggregateInputType = {
   trackingTokenHash?: true
   idempotencyKey?: true
   paidAt?: true
+  authorizationUrl?: true
+  paidAmountKobo?: true
   cancelledAt?: true
   expiredAt?: true
   shippedAt?: true
@@ -320,6 +336,8 @@ export type OrderGroupByOutputType = {
   trackingTokenHash: string
   idempotencyKey: string | null
   paidAt: Date | null
+  authorizationUrl: string | null
+  paidAmountKobo: number | null
   cancelledAt: Date | null
   expiredAt: Date | null
   shippedAt: Date | null
@@ -371,6 +389,8 @@ export type OrderWhereInput = {
   trackingTokenHash?: Prisma.StringFilter<"Order"> | string
   idempotencyKey?: Prisma.StringNullableFilter<"Order"> | string | null
   paidAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
+  authorizationUrl?: Prisma.StringNullableFilter<"Order"> | string | null
+  paidAmountKobo?: Prisma.IntNullableFilter<"Order"> | number | null
   cancelledAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   expiredAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   shippedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
@@ -402,6 +422,8 @@ export type OrderOrderByWithRelationInput = {
   trackingTokenHash?: Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrderInput | Prisma.SortOrder
   paidAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  authorizationUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  paidAmountKobo?: Prisma.SortOrderInput | Prisma.SortOrder
   cancelledAt?: Prisma.SortOrderInput | Prisma.SortOrder
   expiredAt?: Prisma.SortOrderInput | Prisma.SortOrder
   shippedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -437,6 +459,8 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   platformFeeKobo?: Prisma.IntFilter<"Order"> | number
   idempotencyKey?: Prisma.StringNullableFilter<"Order"> | string | null
   paidAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
+  authorizationUrl?: Prisma.StringNullableFilter<"Order"> | string | null
+  paidAmountKobo?: Prisma.IntNullableFilter<"Order"> | number | null
   cancelledAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   expiredAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   shippedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
@@ -468,6 +492,8 @@ export type OrderOrderByWithAggregationInput = {
   trackingTokenHash?: Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrderInput | Prisma.SortOrder
   paidAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  authorizationUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  paidAmountKobo?: Prisma.SortOrderInput | Prisma.SortOrder
   cancelledAt?: Prisma.SortOrderInput | Prisma.SortOrder
   expiredAt?: Prisma.SortOrderInput | Prisma.SortOrder
   shippedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -504,6 +530,8 @@ export type OrderScalarWhereWithAggregatesInput = {
   trackingTokenHash?: Prisma.StringWithAggregatesFilter<"Order"> | string
   idempotencyKey?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
   paidAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
+  authorizationUrl?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
+  paidAmountKobo?: Prisma.IntNullableWithAggregatesFilter<"Order"> | number | null
   cancelledAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
   expiredAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
   shippedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
@@ -531,6 +559,8 @@ export type OrderCreateInput = {
   trackingTokenHash: string
   idempotencyKey?: string | null
   paidAt?: Date | string | null
+  authorizationUrl?: string | null
+  paidAmountKobo?: number | null
   cancelledAt?: Date | string | null
   expiredAt?: Date | string | null
   shippedAt?: Date | string | null
@@ -562,6 +592,8 @@ export type OrderUncheckedCreateInput = {
   trackingTokenHash: string
   idempotencyKey?: string | null
   paidAt?: Date | string | null
+  authorizationUrl?: string | null
+  paidAmountKobo?: number | null
   cancelledAt?: Date | string | null
   expiredAt?: Date | string | null
   shippedAt?: Date | string | null
@@ -591,6 +623,8 @@ export type OrderUpdateInput = {
   trackingTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  authorizationUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAmountKobo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -622,6 +656,8 @@ export type OrderUncheckedUpdateInput = {
   trackingTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  authorizationUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAmountKobo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -652,6 +688,8 @@ export type OrderCreateManyInput = {
   trackingTokenHash: string
   idempotencyKey?: string | null
   paidAt?: Date | string | null
+  authorizationUrl?: string | null
+  paidAmountKobo?: number | null
   cancelledAt?: Date | string | null
   expiredAt?: Date | string | null
   shippedAt?: Date | string | null
@@ -679,6 +717,8 @@ export type OrderUpdateManyMutationInput = {
   trackingTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  authorizationUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAmountKobo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -707,6 +747,8 @@ export type OrderUncheckedUpdateManyInput = {
   trackingTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  authorizationUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAmountKobo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -750,6 +792,8 @@ export type OrderCountOrderByAggregateInput = {
   trackingTokenHash?: Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrder
   paidAt?: Prisma.SortOrder
+  authorizationUrl?: Prisma.SortOrder
+  paidAmountKobo?: Prisma.SortOrder
   cancelledAt?: Prisma.SortOrder
   expiredAt?: Prisma.SortOrder
   shippedAt?: Prisma.SortOrder
@@ -764,6 +808,7 @@ export type OrderCountOrderByAggregateInput = {
 export type OrderAvgOrderByAggregateInput = {
   totalKobo?: Prisma.SortOrder
   platformFeeKobo?: Prisma.SortOrder
+  paidAmountKobo?: Prisma.SortOrder
 }
 
 export type OrderMaxOrderByAggregateInput = {
@@ -783,6 +828,8 @@ export type OrderMaxOrderByAggregateInput = {
   trackingTokenHash?: Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrder
   paidAt?: Prisma.SortOrder
+  authorizationUrl?: Prisma.SortOrder
+  paidAmountKobo?: Prisma.SortOrder
   cancelledAt?: Prisma.SortOrder
   expiredAt?: Prisma.SortOrder
   shippedAt?: Prisma.SortOrder
@@ -811,6 +858,8 @@ export type OrderMinOrderByAggregateInput = {
   trackingTokenHash?: Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrder
   paidAt?: Prisma.SortOrder
+  authorizationUrl?: Prisma.SortOrder
+  paidAmountKobo?: Prisma.SortOrder
   cancelledAt?: Prisma.SortOrder
   expiredAt?: Prisma.SortOrder
   shippedAt?: Prisma.SortOrder
@@ -825,6 +874,7 @@ export type OrderMinOrderByAggregateInput = {
 export type OrderSumOrderByAggregateInput = {
   totalKobo?: Prisma.SortOrder
   platformFeeKobo?: Prisma.SortOrder
+  paidAmountKobo?: Prisma.SortOrder
 }
 
 export type OrderScalarRelationFilter = {
@@ -878,6 +928,14 @@ export type EnumOrderStatusFieldUpdateOperationsInput = {
   set?: $Enums.OrderStatus
 }
 
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type OrderCreateNestedOneWithoutItemsInput = {
   create?: Prisma.XOR<Prisma.OrderCreateWithoutItemsInput, Prisma.OrderUncheckedCreateWithoutItemsInput>
   connectOrCreate?: Prisma.OrderCreateOrConnectWithoutItemsInput
@@ -922,6 +980,8 @@ export type OrderCreateWithoutStoreInput = {
   trackingTokenHash: string
   idempotencyKey?: string | null
   paidAt?: Date | string | null
+  authorizationUrl?: string | null
+  paidAmountKobo?: number | null
   cancelledAt?: Date | string | null
   expiredAt?: Date | string | null
   shippedAt?: Date | string | null
@@ -951,6 +1011,8 @@ export type OrderUncheckedCreateWithoutStoreInput = {
   trackingTokenHash: string
   idempotencyKey?: string | null
   paidAt?: Date | string | null
+  authorizationUrl?: string | null
+  paidAmountKobo?: number | null
   cancelledAt?: Date | string | null
   expiredAt?: Date | string | null
   shippedAt?: Date | string | null
@@ -1010,6 +1072,8 @@ export type OrderScalarWhereInput = {
   trackingTokenHash?: Prisma.StringFilter<"Order"> | string
   idempotencyKey?: Prisma.StringNullableFilter<"Order"> | string | null
   paidAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
+  authorizationUrl?: Prisma.StringNullableFilter<"Order"> | string | null
+  paidAmountKobo?: Prisma.IntNullableFilter<"Order"> | number | null
   cancelledAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   expiredAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   shippedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
@@ -1037,6 +1101,8 @@ export type OrderCreateWithoutItemsInput = {
   trackingTokenHash: string
   idempotencyKey?: string | null
   paidAt?: Date | string | null
+  authorizationUrl?: string | null
+  paidAmountKobo?: number | null
   cancelledAt?: Date | string | null
   expiredAt?: Date | string | null
   shippedAt?: Date | string | null
@@ -1067,6 +1133,8 @@ export type OrderUncheckedCreateWithoutItemsInput = {
   trackingTokenHash: string
   idempotencyKey?: string | null
   paidAt?: Date | string | null
+  authorizationUrl?: string | null
+  paidAmountKobo?: number | null
   cancelledAt?: Date | string | null
   expiredAt?: Date | string | null
   shippedAt?: Date | string | null
@@ -1111,6 +1179,8 @@ export type OrderUpdateWithoutItemsInput = {
   trackingTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  authorizationUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAmountKobo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1141,6 +1211,8 @@ export type OrderUncheckedUpdateWithoutItemsInput = {
   trackingTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  authorizationUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAmountKobo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1169,6 +1241,8 @@ export type OrderCreateWithoutHoldsInput = {
   trackingTokenHash: string
   idempotencyKey?: string | null
   paidAt?: Date | string | null
+  authorizationUrl?: string | null
+  paidAmountKobo?: number | null
   cancelledAt?: Date | string | null
   expiredAt?: Date | string | null
   shippedAt?: Date | string | null
@@ -1199,6 +1273,8 @@ export type OrderUncheckedCreateWithoutHoldsInput = {
   trackingTokenHash: string
   idempotencyKey?: string | null
   paidAt?: Date | string | null
+  authorizationUrl?: string | null
+  paidAmountKobo?: number | null
   cancelledAt?: Date | string | null
   expiredAt?: Date | string | null
   shippedAt?: Date | string | null
@@ -1243,6 +1319,8 @@ export type OrderUpdateWithoutHoldsInput = {
   trackingTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  authorizationUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAmountKobo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1273,6 +1351,8 @@ export type OrderUncheckedUpdateWithoutHoldsInput = {
   trackingTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  authorizationUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAmountKobo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1301,6 +1381,8 @@ export type OrderCreateManyStoreInput = {
   trackingTokenHash: string
   idempotencyKey?: string | null
   paidAt?: Date | string | null
+  authorizationUrl?: string | null
+  paidAmountKobo?: number | null
   cancelledAt?: Date | string | null
   expiredAt?: Date | string | null
   shippedAt?: Date | string | null
@@ -1328,6 +1410,8 @@ export type OrderUpdateWithoutStoreInput = {
   trackingTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  authorizationUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAmountKobo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1357,6 +1441,8 @@ export type OrderUncheckedUpdateWithoutStoreInput = {
   trackingTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  authorizationUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAmountKobo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1386,6 +1472,8 @@ export type OrderUncheckedUpdateManyWithoutStoreInput = {
   trackingTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  authorizationUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAmountKobo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1454,6 +1542,8 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   trackingTokenHash?: boolean
   idempotencyKey?: boolean
   paidAt?: boolean
+  authorizationUrl?: boolean
+  paidAmountKobo?: boolean
   cancelledAt?: boolean
   expiredAt?: boolean
   shippedAt?: boolean
@@ -1486,6 +1576,8 @@ export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   trackingTokenHash?: boolean
   idempotencyKey?: boolean
   paidAt?: boolean
+  authorizationUrl?: boolean
+  paidAmountKobo?: boolean
   cancelledAt?: boolean
   expiredAt?: boolean
   shippedAt?: boolean
@@ -1515,6 +1607,8 @@ export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   trackingTokenHash?: boolean
   idempotencyKey?: boolean
   paidAt?: boolean
+  authorizationUrl?: boolean
+  paidAmountKobo?: boolean
   cancelledAt?: boolean
   expiredAt?: boolean
   shippedAt?: boolean
@@ -1544,6 +1638,8 @@ export type OrderSelectScalar = {
   trackingTokenHash?: boolean
   idempotencyKey?: boolean
   paidAt?: boolean
+  authorizationUrl?: boolean
+  paidAmountKobo?: boolean
   cancelledAt?: boolean
   expiredAt?: boolean
   shippedAt?: boolean
@@ -1555,7 +1651,7 @@ export type OrderSelectScalar = {
   updatedAt?: boolean
 }
 
-export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "storeId" | "status" | "buyerName" | "buyerEmail" | "buyerPhone" | "addressLine" | "landmark" | "city" | "state" | "totalKobo" | "platformFeeKobo" | "paystackReference" | "trackingTokenHash" | "idempotencyKey" | "paidAt" | "cancelledAt" | "expiredAt" | "shippedAt" | "shipNote" | "shipPhotoUrl" | "deliveredAt" | "completedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
+export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "storeId" | "status" | "buyerName" | "buyerEmail" | "buyerPhone" | "addressLine" | "landmark" | "city" | "state" | "totalKobo" | "platformFeeKobo" | "paystackReference" | "trackingTokenHash" | "idempotencyKey" | "paidAt" | "authorizationUrl" | "paidAmountKobo" | "cancelledAt" | "expiredAt" | "shippedAt" | "shipNote" | "shipPhotoUrl" | "deliveredAt" | "completedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
 export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   store?: boolean | Prisma.StoreDefaultArgs<ExtArgs>
   items?: boolean | Prisma.Order$itemsArgs<ExtArgs>
@@ -1593,6 +1689,8 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     trackingTokenHash: string
     idempotencyKey: string | null
     paidAt: Date | null
+    authorizationUrl: string | null
+    paidAmountKobo: number | null
     cancelledAt: Date | null
     expiredAt: Date | null
     shippedAt: Date | null
@@ -2044,6 +2142,8 @@ export interface OrderFieldRefs {
   readonly trackingTokenHash: Prisma.FieldRef<"Order", 'String'>
   readonly idempotencyKey: Prisma.FieldRef<"Order", 'String'>
   readonly paidAt: Prisma.FieldRef<"Order", 'DateTime'>
+  readonly authorizationUrl: Prisma.FieldRef<"Order", 'String'>
+  readonly paidAmountKobo: Prisma.FieldRef<"Order", 'Int'>
   readonly cancelledAt: Prisma.FieldRef<"Order", 'DateTime'>
   readonly expiredAt: Prisma.FieldRef<"Order", 'DateTime'>
   readonly shippedAt: Prisma.FieldRef<"Order", 'DateTime'>

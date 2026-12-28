@@ -62,7 +62,8 @@ export const ModelName = {
   Variant: 'Variant',
   Order: 'Order',
   OrderItem: 'OrderItem',
-  StockHold: 'StockHold'
+  StockHold: 'StockHold',
+  WebhookEvent: 'WebhookEvent'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -216,6 +217,8 @@ export const OrderScalarFieldEnum = {
   trackingTokenHash: 'trackingTokenHash',
   idempotencyKey: 'idempotencyKey',
   paidAt: 'paidAt',
+  authorizationUrl: 'authorizationUrl',
+  paidAmountKobo: 'paidAmountKobo',
   cancelledAt: 'cancelledAt',
   expiredAt: 'expiredAt',
   shippedAt: 'shippedAt',
@@ -256,6 +259,22 @@ export const StockHoldScalarFieldEnum = {
 export type StockHoldScalarFieldEnum = (typeof StockHoldScalarFieldEnum)[keyof typeof StockHoldScalarFieldEnum]
 
 
+export const WebhookEventScalarFieldEnum = {
+  id: 'id',
+  provider: 'provider',
+  dedupeKey: 'dedupeKey',
+  eventType: 'eventType',
+  payload: 'payload',
+  status: 'status',
+  attempts: 'attempts',
+  lastError: 'lastError',
+  recievedAt: 'recievedAt',
+  processedAt: 'processedAt'
+} as const
+
+export type WebhookEventScalarFieldEnum = (typeof WebhookEventScalarFieldEnum)[keyof typeof WebhookEventScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -270,6 +289,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {

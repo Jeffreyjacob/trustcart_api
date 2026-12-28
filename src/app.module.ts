@@ -15,6 +15,8 @@ import { ProductModule } from './modules/products/product.module.js';
 import { CloudinaryModule } from './infra/cloudinary/cloudinary.module.js';
 import { CacheModule } from './infra/cache/cache.module.js';
 import { PublicStoreModule } from './modules/public/public.module.js';
+import { CheckoutModule } from './modules/checkout/checkout.module.js';
+import { PaystackModule } from './infra/paystack/paystack.module.js';
 
 @Global()
 @Module({
@@ -31,6 +33,8 @@ import { PublicStoreModule } from './modules/public/public.module.js';
     CloudinaryModule,
     CacheModule,
     PublicStoreModule,
+    CheckoutModule,
+    PaystackModule,
   ],
   controllers: [AppController],
   providers: [AppService, { provide: APP_GUARD, useClass: ThrottlerGuard }],

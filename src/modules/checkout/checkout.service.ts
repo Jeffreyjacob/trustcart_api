@@ -2,14 +2,18 @@ import {
   BadRequestException,
   ConflictException,
   Injectable,
+  Logger,
   NotFoundException,
 } from '@nestjs/common';
 import { PrismaService } from '../../infra/database/prisma.service.js';
 import { CheckoutDto } from './dto/checkout.dto.js';
 import { SLUG_REGEX } from '../stores/store.constants.js';
-import { ProductStatus } from '../../generated/prisma/enums.js';
+import { OrderStatus, ProductStatus } from '../../generated/prisma/enums.js';
 import { generateToken } from '../../common/utils/auth.token.utils.js';
 import { Prisma } from '../../generated/prisma/client.js';
+import { PaystackClient } from '../../infra/paystack/paystack.client.js';
+import { ConfigService } from '@nestjs/config';
+import { PaystackUnavailableError } from '../../infra/paystack/paystack.error.js';
 
 export interface ItemType {
   variantId: string;
@@ -23,7 +27,12 @@ const MAX_INT32 = 2_147_483_647;
 
 @Injectable()
 export class CheckOutService {
-  constructor(private readonly prisma: PrismaService) {}
+  private readonly logger = new Logger(CheckOutService.name);
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly paystack: PaystackClient,
+    private readonly config: ConfigService,
+  ) {}
 
   async checkout(dto: CheckoutDto, idempotencyKey: string) {
     const slug = this.normalizeSlug(dto.storeSlug);
@@ -129,13 +138,24 @@ export class CheckOutService {
         });
 
         return {
-          orderId: order.id,
+          order: order,
           expiresAt,
           trackingToken: raw,
         };
       });
 
-      return order;
+      const authorizationUrl = await this.ensurePaymentLink({
+        id: order.order.id,
+        buyerEmail: order.order.buyerEmail,
+        totalKobo: order.order.totalKobo,
+      });
+
+      return {
+        orderId: order.order.id,
+        status: order.order.status,
+        expiresAt,
+        authorizationUrl,
+      };
     } catch (error: any) {
       if (
         error instanceof Prisma.PrismaClientKnownRequestError &&
@@ -151,10 +171,39 @@ export class CheckOutService {
   private async findByKey(storeId: string, idempotencyKey: string) {
     const order = await this.prisma.order.findUnique({
       where: { storeId_idempotencyKey: { storeId, idempotencyKey } },
-      select: { id: true, holds: { select: { expiresAt: true }, take: 1 } },
+      select: {
+        id: true,
+        status: true,
+        totalKobo: true,
+        buyerEmail: true,
+        authorizationUrl: true,
+        holds: { select: { expiresAt: true }, take: 1 },
+      },
     });
     if (!order) return null;
-    return { orderId: order.id, expiresAt: order.holds[0].expiresAt ?? null };
+
+    const expiresAt = order.holds[0].expiresAt ?? null;
+    const payable =
+      order.status === OrderStatus.PENDING &&
+      expiresAt !== null &&
+      expiresAt > new Date();
+
+    if (!payable) {
+      return {
+        orderId: order.id,
+        status: order.status,
+        expiresAt,
+        authorizationUrl: null,
+      };
+    }
+
+    const authorizationUrl = await this.ensurePaymentLink(order);
+    return {
+      orderId: order.id,
+      status: order.status,
+      expiresAt,
+      authorizationUrl,
+    };
   }
 
   private normalizeSlug(raw: string): string {
@@ -163,5 +212,47 @@ export class CheckOutService {
       throw new NotFoundException('Store not found');
     }
     return slug;
+  }
+
+  private async ensurePaymentLink(order: {
+    id: string;
+    totalKobo: number;
+    buyerEmail: string;
+    paystackAuthorizationUrl?: string | null;
+  }) {
+    if (order.paystackAuthorizationUrl) return order.paystackAuthorizationUrl;
+
+    try {
+      const init = await this.paystack.initializeTransaction({
+        email: order.buyerEmail,
+        amountKobo: order.totalKobo,
+        reference: `tc_${order.id}`,
+        callbackUrl: `${this.config.getOrThrow<string>('FRONTEND_URL')}/pay/return`,
+      });
+
+      await this.prisma.order.updateMany({
+        where: { id: order.id, paystackReference: null },
+        data: {
+          paystackReference: `tc_${order.id}`,
+          authorizationUrl: init.authorization_url,
+        },
+      });
+    } catch (error: any) {
+      this.logger.warn(
+        `Paystack initialize failed for order ${order.id}: ${error instanceof Error ? error.message : error}`,
+      );
+    }
+
+    const fresh = await this.prisma.order.findUnique({
+      where: { id: order.id },
+      select: { authorizationUrl: true },
+    });
+
+    if (!fresh?.authorizationUrl) {
+      throw new PaystackUnavailableError(
+        'Could not start payment, please try again',
+      );
+    }
+    return fresh.authorizationUrl;
   }
 }

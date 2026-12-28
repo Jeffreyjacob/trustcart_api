@@ -77,3 +77,8 @@ export type OrderItem = Prisma.OrderItemModel
  * 
  */
 export type StockHold = Prisma.StockHoldModel
+/**
+ * Model WebhookEvent
+ * 
+ */
+export type WebhookEvent = Prisma.WebhookEventModel

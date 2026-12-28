@@ -1,5 +1,5 @@
 import { Transform, Type } from 'class-transformer';
-import { lowerTrim } from '../../../common/transforms/trim.js';
+import { lowerTrim, trim } from '../../../common/transforms/trim.js';
 import {
   ArrayMaxSize,
   ArrayMinSize,
@@ -10,6 +10,7 @@ import {
   IsString,
   Length,
   Matches,
+  MaxLength,
   ValidateNested,
 } from 'class-validator';
 import { NG_PHONE_REGEX, SLUG_REGEX } from '../../stores/store.constants.js';
@@ -32,13 +33,16 @@ export class CheckoutDto {
   @Type(() => OrderItemDto)
   items!: OrderItemDto[];
 
+  @Transform(trim)
   @IsString()
   @IsNotEmpty()
+  @MaxLength(100)
   buyerName!: string;
 
+  @Transform(trim)
   @IsString()
   @IsEmail()
-  @IsNotEmpty()
+  @MaxLength(254)
   buyerEmail!: string;
 
   @Transform(normalizeNgPhone)
@@ -47,19 +51,27 @@ export class CheckoutDto {
   })
   buyerPhone!: string;
 
+  @Transform(trim)
   @IsString()
   @IsNotEmpty()
+  @MaxLength(200)
   addressLine!: string;
 
+  @Transform(trim)
   @IsString()
   @IsOptional()
+  @MaxLength(200)
   landmark?: string;
 
+  @Transform(trim)
   @IsString()
   @IsNotEmpty()
+  @MaxLength(100)
   city!: string;
 
+  @Transform(trim)
   @IsString()
   @IsNotEmpty()
+  @MaxLength(100)
   state!: string;
 }
