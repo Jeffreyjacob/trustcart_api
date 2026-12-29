@@ -59,6 +59,7 @@ enum WebhookEventStatus {
   PROCESSED
   IGNORED
   FAILED
+  NEEEDS_REVIEW
 }
 
 model User {
@@ -206,7 +207,6 @@ model Order {
   totalKobo           Int
   platformFeeKobo     Int
   paystackReference   String?     @unique
-  trackingTokenHash   String      @unique
   idempotencyKey      String?
   paidAt              DateTime?
   authorizationUrl    String?

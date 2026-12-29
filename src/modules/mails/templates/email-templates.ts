@@ -42,8 +42,8 @@ type LayoutInput = {
   preheader: string;
   title: string;
   bodyHtml: string;
-  buttonLabel: string;
-  link: string;
+  buttonLabel?: string;
+  link?: string;
   footerNote: string;
 };
 
@@ -70,15 +70,15 @@ export function layout(i: LayoutInput): string {
           <tr>
             <td style="background:${BRAND.card};border:1px solid ${BRAND.border};border-radius:12px;padding:36px 32px;font-family:${FONT};color:${BRAND.ink};">
               <h1 style="margin:0 0 16px;font-size:22px;line-height:1.3;color:${BRAND.accentDark};">${i.title}</h1>
-              ${i.bodyHtml}
-              ${button(i.buttonLabel, i.link)}
-              <p style="margin:0 0 8px;font-size:13px;line-height:1.5;color:${BRAND.muted};">
-                If the button doesn't work, copy this link into your browser:
-              </p>
-              <p style="margin:0;font-size:13px;line-height:1.5;word-break:break-all;">
-                <a href="${i.link}" style="color:${BRAND.accent};">${i.link}</a>
-              </p>
-            </td>
+               ${i.bodyHtml}
+               ${
+                 i.buttonLabel && i.link
+                   ? `${button(i.buttonLabel, i.link)}
+       <p style="margin:0 0 8px;font-size:13px;line-height:1.5;color:${BRAND.muted};">If the button doesn't work, copy this link into your browser:</p>
+       <p style="margin:0;font-size:13px;line-height:1.5;word-break:break-all;"><a href="${i.link}" style="color:${BRAND.accent};">${i.link}</a></p>`
+                   : ''
+               }
+</td>
           </tr>
 
           <tr>
@@ -177,5 +177,121 @@ export function storeCreatedEmail(input: StoreCreatedInput): EmailContent {
         "You're receiving this because you created a store on Trustcart.",
     }),
     text: `Hi ${input.sellerName},\n\nYour store "${input.storeName}" has been created on Trustcart.\n\nYour store link: ${input.storeUrl}\n\nNext steps:\n- Add your bank account so you can receive payouts\n- Add your products with photos, prices and stock\n- Publish them, then share your link with customers\n\nDashboard: ${input.dashboardUrl}`,
+  };
+}
+
+const naira = new Intl.NumberFormat('en-NG', {
+  style: 'currency',
+  currency: 'NGN',
+});
+const formatNaira = (kobo: number) => naira.format(kobo / 100);
+
+type OrderEmailItem = {
+  name: string;
+  label: string;
+  quantity: number;
+  unitPriceKobo: number;
+};
+
+function itemsTable(items: OrderEmailItem[], totalKobo: number): string {
+  const TD = `padding:10px 0;border-bottom:1px solid ${BRAND.border};font-family:${FONT};font-size:14px;line-height:1.5;color:${BRAND.ink};`;
+  const rows = items
+    .map(
+      (i) => `
+      <tr>
+        <td style="${TD}">
+          <strong>${escapeHtml(i.name)}</strong><br>
+          <span style="color:${BRAND.muted};">${escapeHtml(i.label)} &times; ${i.quantity}</span>
+        </td>
+        <td align="right" style="${TD}white-space:nowrap;">${formatNaira(i.unitPriceKobo * i.quantity)}</td>
+      </tr>`,
+    )
+    .join('');
+
+  return `
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 16px;">
+    ${rows}
+    <tr>
+      <td style="padding:12px 0 0;font-family:${FONT};font-size:15px;font-weight:700;color:${BRAND.accentDark};">Total</td>
+      <td align="right" style="padding:12px 0 0;font-family:${FONT};font-size:15px;font-weight:700;color:${BRAND.accentDark};white-space:nowrap;">${formatNaira(totalKobo)}</td>
+    </tr>
+  </table>`;
+}
+
+const itemsText = (items: OrderEmailItem[]) =>
+  items
+    .map(
+      (i) =>
+        `- ${i.name} (${i.label}) x ${i.quantity}: ${formatNaira(i.unitPriceKobo * i.quantity)}`,
+    )
+    .join('\n');
+
+export type BuyerOrderInput = {
+  buyerName: string;
+  storeName: string;
+  orderRef: string;
+  totalKobo: number;
+  items: OrderEmailItem[];
+  trackingUrl?: string; // add once the tracking link can be rebuilt
+};
+
+export function buyerOrderConfirmedEmail(input: BuyerOrderInput): EmailContent {
+  const buyer = escapeHtml(input.buyerName);
+  const store = escapeHtml(input.storeName);
+
+  return {
+    subject: `Order ${input.orderRef} confirmed: ${input.storeName.replace(/[\r\n]+/g, ' ')}`,
+    html: layout({
+      preheader: `We received your payment for order ${input.orderRef}.`,
+      title: 'Your order is confirmed',
+      bodyHtml: `
+        <p style="${P}">Hi ${buyer},</p>
+        <p style="${P}">We received your payment for your order from <strong>${store}</strong>. Your order reference is <strong>${input.orderRef}</strong>.</p>
+        ${itemsTable(input.items, input.totalKobo)}
+        <p style="${P}"><strong>What happens next</strong></p>
+        <p style="${P}">The seller will pack and ship your order, and we'll email you when it's on its way. Your money is held safely by Trustcart and is only released to the seller after you confirm that you received your order.</p>`,
+      buttonLabel: input.trackingUrl ? 'Track my order' : undefined,
+      link: input.trackingUrl,
+      footerNote:
+        "You're receiving this because you placed an order on Trustcart.",
+    }),
+    text: `Hi ${input.buyerName},\n\nWe received your payment for your order from "${input.storeName}". Reference: ${input.orderRef}\n\n${itemsText(input.items)}\n\nTotal: ${formatNaira(input.totalKobo)}\n\nThe seller will ship your order and we'll email you. Your money is held safely by Trustcart until you confirm you received it.${input.trackingUrl ? `\n\nTrack your order: ${input.trackingUrl}` : ''}`,
+  };
+}
+
+export type SellerOrderInput = {
+  sellerName: string;
+  storeName: string;
+  orderRef: string;
+  buyerName: string;
+  totalKobo: number;
+  items: OrderEmailItem[];
+  orderUrl: string;
+};
+
+export function sellerOrderReceivedEmail(
+  input: SellerOrderInput,
+): EmailContent {
+  const seller = escapeHtml(input.sellerName);
+  const store = escapeHtml(input.storeName);
+  const buyer = escapeHtml(input.buyerName);
+
+  return {
+    subject: `New paid order ${input.orderRef} on ${input.storeName.replace(/[\r\n]+/g, ' ')}`,
+    html: layout({
+      preheader: `${input.buyerName} paid for order ${input.orderRef}. Time to ship.`,
+      title: 'You have a new paid order',
+      bodyHtml: `
+        <p style="${P}">Hi ${seller},</p>
+        <p style="${P}"><strong>${buyer}</strong> has paid for order <strong>${input.orderRef}</strong> on <strong>${store}</strong>.</p>
+        ${itemsTable(input.items, input.totalKobo)}
+        <p style="${P}"><strong>What to do next</strong></p>
+        <p style="${P}">Open the order to see the delivery details, then pack and ship it. After you mark it as shipped (add a note or a photo), the buyer is notified. The payment is held by Trustcart and is paid out to you after the buyer confirms delivery.</p>`,
+      buttonLabel: 'View order',
+      link: input.orderUrl,
+      footerNote:
+        "You're receiving this because you have a store on Trustcart.",
+    }),
+    text: `Hi ${input.sellerName},\n\n${input.buyerName} has paid for order ${input.orderRef} on "${input.storeName}".\n\n${itemsText(input.items)}\n\nTotal: ${formatNaira(input.totalKobo)}\n\nView the order and ship it: ${input.orderUrl}\n\nThe payment is held by Trustcart and paid out to you after the buyer confirms delivery.`,
   };
 }

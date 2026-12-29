@@ -14,6 +14,7 @@ import { Prisma } from '../../generated/prisma/client.js';
 import { PaystackClient } from '../../infra/paystack/paystack.client.js';
 import { ConfigService } from '@nestjs/config';
 import { PaystackUnavailableError } from '../../infra/paystack/paystack.error.js';
+import { TrackingTokenService } from '../../infra/trackingtoken/tracking-token.service.js';
 
 export interface ItemType {
   variantId: string;
@@ -32,6 +33,7 @@ export class CheckOutService {
     private readonly prisma: PrismaService,
     private readonly paystack: PaystackClient,
     private readonly config: ConfigService,
+    private readonly trackingToken: TrackingTokenService,
   ) {}
 
   async checkout(dto: CheckoutDto, idempotencyKey: string) {
@@ -89,7 +91,6 @@ export class CheckOutService {
       throw new BadRequestException('order total too large');
     }
     const fee = Math.floor((total * FEE_BPS) / 10_000);
-    const { raw, hash } = generateToken();
     const expiresAt = new Date(Date.now() + HOLD_EXPIRES_TTL);
 
     try {
@@ -116,7 +117,6 @@ export class CheckOutService {
             state: dto.state,
             totalKobo: total,
             platformFeeKobo: fee,
-            trackingTokenHash: hash,
             idempotencyKey,
             items: {
               create: itemsToUse.map((t) => ({
@@ -140,7 +140,7 @@ export class CheckOutService {
         return {
           order: order,
           expiresAt,
-          trackingToken: raw,
+          trackingToken: this.trackingToken.create(order.id),
         };
       });
 

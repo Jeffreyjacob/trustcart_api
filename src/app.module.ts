@@ -17,6 +17,8 @@ import { CacheModule } from './infra/cache/cache.module.js';
 import { PublicStoreModule } from './modules/public/public.module.js';
 import { CheckoutModule } from './modules/checkout/checkout.module.js';
 import { PaystackModule } from './infra/paystack/paystack.module.js';
+import { TrackingTokenModule } from './infra/trackingtoken/tracking-token.module.js';
+import { PaymentModule } from './modules/payments/payment.module.js';
 
 @Global()
 @Module({
@@ -35,6 +37,8 @@ import { PaystackModule } from './infra/paystack/paystack.module.js';
     PublicStoreModule,
     CheckoutModule,
     PaystackModule,
+    TrackingTokenModule,
+    PaymentModule,
   ],
   controllers: [AppController],
   providers: [AppService, { provide: APP_GUARD, useClass: ThrottlerGuard }],

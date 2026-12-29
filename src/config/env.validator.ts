@@ -95,6 +95,10 @@ class EnvironmentVariables {
   @IsString()
   @IsNotEmpty()
   PAYSTACK_SECRET_KEY!: string;
+
+  @IsString()
+  @IsNotEmpty()
+  TRACKING_TOKEN_SECRET!: string;
 }
 
 export function validate(config: Record<string, unknown>) {

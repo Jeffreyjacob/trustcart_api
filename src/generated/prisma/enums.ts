@@ -73,7 +73,8 @@ export const WebhookEventStatus = {
   RECIEVED: 'RECIEVED',
   PROCESSED: 'PROCESSED',
   IGNORED: 'IGNORED',
-  FAILED: 'FAILED'
+  FAILED: 'FAILED',
+  NEEEDS_REVIEW: 'NEEEDS_REVIEW'
 } as const
 
 export type WebhookEventStatus = (typeof WebhookEventStatus)[keyof typeof WebhookEventStatus]

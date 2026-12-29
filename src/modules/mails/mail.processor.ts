@@ -20,6 +20,25 @@ export class MailProcessor extends WorkerHost {
       this.mail.sendPasswordResetEmail(p.to, p.token),
     [MailType.CreateStore]: (p) =>
       this.mail.sendCreateStoreEmail(p.to, p.storeName, p.name, p.slug),
+    [MailType.BuyerOrderConfirmed]: (p) =>
+      this.mail.sendBuyerOrderConfirmedEmail(p.to, {
+        buyerName: p.buyerName,
+        storeName: p.storeName,
+        items: p.items,
+        orderRef: p.orderRef,
+        totalKobo: p.totalKobo,
+        trackingUrl: p.trackingUrl,
+      }),
+    [MailType.SellerOrderRecieved]: (p) =>
+      this.mail.sendsellerOrderReceivedEmail(p.to, {
+        sellerName: p.sellerName,
+        storeName: p.storeName,
+        orderRef: p.orderRef,
+        buyerName: p.buyerName,
+        totalKobo: p.totalKobo,
+        items: p.items,
+        orderUrl: p.orderUrl,
+      }),
   };
   constructor(
     private readonly mail: MailService,

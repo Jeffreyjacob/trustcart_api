@@ -2,11 +2,16 @@ import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import nodemailer, { type Transporter } from 'nodemailer';
 import {
+  buyerOrderConfirmedEmail,
+  BuyerOrderInput,
   EmailContent,
   passwordResetEmail,
+  SellerOrderInput,
+  sellerOrderReceivedEmail,
   storeCreatedEmail,
   verificationEmail,
 } from './templates/email-templates.js';
+import { OrderEmailItem } from './mail.type.js';
 
 @Injectable()
 export class MailService {
@@ -36,6 +41,24 @@ export class MailService {
   async sendPasswordResetEmail(to: string, token: string) {
     const link = `${this.frontendUrl}/reset-password?token=${encodeURIComponent(token)}`;
     await this.send(to, passwordResetEmail(link));
+  }
+
+  async sendBuyerOrderConfirmedEmail(to: string, input: BuyerOrderInput) {
+    await this.send(
+      to,
+      buyerOrderConfirmedEmail({
+        ...input,
+      }),
+    );
+  }
+
+  async sendsellerOrderReceivedEmail(to: string, input: SellerOrderInput) {
+    await this.send(
+      to,
+      sellerOrderReceivedEmail({
+        ...input,
+      }),
+    );
   }
 
   async sendCreateStoreEmail(

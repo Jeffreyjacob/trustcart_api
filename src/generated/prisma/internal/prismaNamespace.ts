@@ -1562,7 +1562,6 @@ export const OrderScalarFieldEnum = {
   totalKobo: 'totalKobo',
   platformFeeKobo: 'platformFeeKobo',
   paystackReference: 'paystackReference',
-  trackingTokenHash: 'trackingTokenHash',
   idempotencyKey: 'idempotencyKey',
   paidAt: 'paidAt',
   authorizationUrl: 'authorizationUrl',
