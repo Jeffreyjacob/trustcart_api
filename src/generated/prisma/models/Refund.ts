@@ -48,6 +48,7 @@ export type RefundMinAggregateOutputType = {
   lastError: string | null
   createdAt: Date | null
   processedAt: Date | null
+  updatedAt: Date | null
 }
 
 export type RefundMaxAggregateOutputType = {
@@ -62,6 +63,7 @@ export type RefundMaxAggregateOutputType = {
   lastError: string | null
   createdAt: Date | null
   processedAt: Date | null
+  updatedAt: Date | null
 }
 
 export type RefundCountAggregateOutputType = {
@@ -76,6 +78,7 @@ export type RefundCountAggregateOutputType = {
   lastError: number
   createdAt: number
   processedAt: number
+  updatedAt: number
   _all: number
 }
 
@@ -102,6 +105,7 @@ export type RefundMinAggregateInputType = {
   lastError?: true
   createdAt?: true
   processedAt?: true
+  updatedAt?: true
 }
 
 export type RefundMaxAggregateInputType = {
@@ -116,6 +120,7 @@ export type RefundMaxAggregateInputType = {
   lastError?: true
   createdAt?: true
   processedAt?: true
+  updatedAt?: true
 }
 
 export type RefundCountAggregateInputType = {
@@ -130,6 +135,7 @@ export type RefundCountAggregateInputType = {
   lastError?: true
   createdAt?: true
   processedAt?: true
+  updatedAt?: true
   _all?: true
 }
 
@@ -231,6 +237,7 @@ export type RefundGroupByOutputType = {
   lastError: string | null
   createdAt: Date
   processedAt: Date | null
+  updatedAt: Date
   _count: RefundCountAggregateOutputType | null
   _avg: RefundAvgAggregateOutputType | null
   _sum: RefundSumAggregateOutputType | null
@@ -268,6 +275,7 @@ export type RefundWhereInput = {
   lastError?: Prisma.StringNullableFilter<"Refund"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Refund"> | Date | string
   processedAt?: Prisma.DateTimeNullableFilter<"Refund"> | Date | string | null
+  updatedAt?: Prisma.DateTimeFilter<"Refund"> | Date | string
   order?: Prisma.XOR<Prisma.OrderScalarRelationFilter, Prisma.OrderWhereInput>
 }
 
@@ -283,6 +291,7 @@ export type RefundOrderByWithRelationInput = {
   lastError?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   processedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   order?: Prisma.OrderOrderByWithRelationInput
 }
 
@@ -301,6 +310,7 @@ export type RefundWhereUniqueInput = Prisma.AtLeast<{
   lastError?: Prisma.StringNullableFilter<"Refund"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Refund"> | Date | string
   processedAt?: Prisma.DateTimeNullableFilter<"Refund"> | Date | string | null
+  updatedAt?: Prisma.DateTimeFilter<"Refund"> | Date | string
   order?: Prisma.XOR<Prisma.OrderScalarRelationFilter, Prisma.OrderWhereInput>
 }, "id" | "orderId">
 
@@ -316,6 +326,7 @@ export type RefundOrderByWithAggregationInput = {
   lastError?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   processedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _count?: Prisma.RefundCountOrderByAggregateInput
   _avg?: Prisma.RefundAvgOrderByAggregateInput
   _max?: Prisma.RefundMaxOrderByAggregateInput
@@ -338,6 +349,7 @@ export type RefundScalarWhereWithAggregatesInput = {
   lastError?: Prisma.StringNullableWithAggregatesFilter<"Refund"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Refund"> | Date | string
   processedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Refund"> | Date | string | null
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Refund"> | Date | string
 }
 
 export type RefundCreateInput = {
@@ -351,6 +363,7 @@ export type RefundCreateInput = {
   lastError?: string | null
   createdAt?: Date | string
   processedAt?: Date | string | null
+  updatedAt?: Date | string
   order: Prisma.OrderCreateNestedOneWithoutRefundInput
 }
 
@@ -366,6 +379,7 @@ export type RefundUncheckedCreateInput = {
   lastError?: string | null
   createdAt?: Date | string
   processedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type RefundUpdateInput = {
@@ -379,6 +393,7 @@ export type RefundUpdateInput = {
   lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   order?: Prisma.OrderUpdateOneRequiredWithoutRefundNestedInput
 }
 
@@ -394,6 +409,7 @@ export type RefundUncheckedUpdateInput = {
   lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type RefundCreateManyInput = {
@@ -408,6 +424,7 @@ export type RefundCreateManyInput = {
   lastError?: string | null
   createdAt?: Date | string
   processedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type RefundUpdateManyMutationInput = {
@@ -421,6 +438,7 @@ export type RefundUpdateManyMutationInput = {
   lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type RefundUncheckedUpdateManyInput = {
@@ -435,6 +453,7 @@ export type RefundUncheckedUpdateManyInput = {
   lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type RefundListRelationFilter = {
@@ -459,6 +478,7 @@ export type RefundCountOrderByAggregateInput = {
   lastError?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   processedAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type RefundAvgOrderByAggregateInput = {
@@ -478,6 +498,7 @@ export type RefundMaxOrderByAggregateInput = {
   lastError?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   processedAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type RefundMinOrderByAggregateInput = {
@@ -492,6 +513,7 @@ export type RefundMinOrderByAggregateInput = {
   lastError?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   processedAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type RefundSumOrderByAggregateInput = {
@@ -560,6 +582,7 @@ export type RefundCreateWithoutOrderInput = {
   lastError?: string | null
   createdAt?: Date | string
   processedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type RefundUncheckedCreateWithoutOrderInput = {
@@ -573,6 +596,7 @@ export type RefundUncheckedCreateWithoutOrderInput = {
   lastError?: string | null
   createdAt?: Date | string
   processedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type RefundCreateOrConnectWithoutOrderInput = {
@@ -616,6 +640,7 @@ export type RefundScalarWhereInput = {
   lastError?: Prisma.StringNullableFilter<"Refund"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Refund"> | Date | string
   processedAt?: Prisma.DateTimeNullableFilter<"Refund"> | Date | string | null
+  updatedAt?: Prisma.DateTimeFilter<"Refund"> | Date | string
 }
 
 export type RefundCreateManyOrderInput = {
@@ -629,6 +654,7 @@ export type RefundCreateManyOrderInput = {
   lastError?: string | null
   createdAt?: Date | string
   processedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type RefundUpdateWithoutOrderInput = {
@@ -642,6 +668,7 @@ export type RefundUpdateWithoutOrderInput = {
   lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type RefundUncheckedUpdateWithoutOrderInput = {
@@ -655,6 +682,7 @@ export type RefundUncheckedUpdateWithoutOrderInput = {
   lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type RefundUncheckedUpdateManyWithoutOrderInput = {
@@ -668,6 +696,7 @@ export type RefundUncheckedUpdateManyWithoutOrderInput = {
   lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -684,6 +713,7 @@ export type RefundSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   lastError?: boolean
   createdAt?: boolean
   processedAt?: boolean
+  updatedAt?: boolean
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["refund"]>
 
@@ -699,6 +729,7 @@ export type RefundSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   lastError?: boolean
   createdAt?: boolean
   processedAt?: boolean
+  updatedAt?: boolean
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["refund"]>
 
@@ -714,6 +745,7 @@ export type RefundSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   lastError?: boolean
   createdAt?: boolean
   processedAt?: boolean
+  updatedAt?: boolean
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["refund"]>
 
@@ -729,9 +761,10 @@ export type RefundSelectScalar = {
   lastError?: boolean
   createdAt?: boolean
   processedAt?: boolean
+  updatedAt?: boolean
 }
 
-export type RefundOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orderId" | "amounKobo" | "reason" | "status" | "paystackReference" | "paystackRefundId" | "attempts" | "lastError" | "createdAt" | "processedAt", ExtArgs["result"]["refund"]>
+export type RefundOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orderId" | "amounKobo" | "reason" | "status" | "paystackReference" | "paystackRefundId" | "attempts" | "lastError" | "createdAt" | "processedAt" | "updatedAt", ExtArgs["result"]["refund"]>
 export type RefundInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
 }
@@ -759,6 +792,7 @@ export type $RefundPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     lastError: string | null
     createdAt: Date
     processedAt: Date | null
+    updatedAt: Date
   }, ExtArgs["result"]["refund"]>
   composites: {}
 }
@@ -1194,6 +1228,7 @@ export interface RefundFieldRefs {
   readonly lastError: Prisma.FieldRef<"Refund", 'String'>
   readonly createdAt: Prisma.FieldRef<"Refund", 'DateTime'>
   readonly processedAt: Prisma.FieldRef<"Refund", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"Refund", 'DateTime'>
 }
     
 

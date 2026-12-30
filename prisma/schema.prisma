@@ -306,6 +306,7 @@ model Refund {
   lastError          String?
   createdAt          DateTime   @default(now())
   processedAt        DateTime?
+  updatedAt          DateTime   @updatedAt
 
   order        Order   @relation(fields: [orderId],references: [id])
 

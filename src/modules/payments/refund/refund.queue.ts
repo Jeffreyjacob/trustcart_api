@@ -23,4 +23,13 @@ export class RefundQueueService {
       },
     );
   }
+
+  async requeue(refundId: string) {
+    const existing = await this.queue.getJob(refundId);
+    if (existing) {
+      const state = await existing.getState();
+      if (state === 'failed' || state === 'completed') await existing.remove();
+    }
+    return this.enqueue(refundId);
+  }
 }
