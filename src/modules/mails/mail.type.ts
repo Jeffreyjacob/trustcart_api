@@ -4,7 +4,11 @@ export enum MailType {
   CreateStore = 'create-store',
   BuyerOrderConfirmed = 'buyer-order-confirmed',
   SellerOrderRecieved = 'seller-order-recieved',
+  BuyerRefundProcessed = 'buyer-refund-processed',
+  SellerOrderRefunded = 'seller-order-refunded',
 }
+
+export type RefundReasonCode = 'LATE_PAYMENT_NO_STOCK' | 'PAID_AFTER_CANCEL';
 
 export type MailJob = {
   outBoxId: string;
@@ -43,6 +47,24 @@ export type MailPayloadMap = {
     buyerName: string;
     totalKobo: number;
     items: OrderEmailItem[];
+    orderUrl: string;
+  };
+  [MailType.BuyerRefundProcessed]: {
+    to: string;
+    buyerName: string;
+    storeName: string;
+    storeUrl: string;
+    orderRef: string;
+    amountKobo: number;
+    reason: RefundReasonCode;
+  };
+  [MailType.SellerOrderRefunded]: {
+    to: string;
+    sellerName: string;
+    storeName: string;
+    orderRef: string;
+    amountKobo: number;
+    reason: RefundReasonCode;
     orderUrl: string;
   };
 };

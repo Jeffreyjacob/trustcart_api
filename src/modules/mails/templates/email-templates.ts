@@ -295,3 +295,93 @@ export function sellerOrderReceivedEmail(
     text: `Hi ${input.sellerName},\n\n${input.buyerName} has paid for order ${input.orderRef} on "${input.storeName}".\n\n${itemsText(input.items)}\n\nTotal: ${formatNaira(input.totalKobo)}\n\nView the order and ship it: ${input.orderUrl}\n\nThe payment is held by Trustcart and paid out to you after the buyer confirms delivery.`,
   };
 }
+
+type RefundReasonCode = 'LATE_PAYMENT_NO_STOCK' | 'PAID_AFTER_CANCEL';
+
+const BUYER_REASON_TEXT: Record<RefundReasonCode, string> = {
+  LATE_PAYMENT_NO_STOCK:
+    'Your payment reached us after the time reserved for your order had ended, and by then the item was no longer available, so we could not complete the order.',
+  PAID_AFTER_CANCEL:
+    'Your payment reached us after this order had already been cancelled, so we could not complete it.',
+};
+
+const SELLER_REASON_TEXT: Record<RefundReasonCode, string> = {
+  LATE_PAYMENT_NO_STOCK:
+    'The buyer paid after the time reserved for the order had ended and the stock was no longer available.',
+  PAID_AFTER_CANCEL:
+    'The buyer paid after the order had already been cancelled.',
+};
+
+type BuyerRefundInput = {
+  buyerName: string;
+  storeName: string;
+  storeUrl: string;
+  orderRef: string;
+  amountKobo: number;
+  reason: RefundReasonCode;
+};
+
+export function buyerRefundProcessedEmail(
+  input: BuyerRefundInput,
+): EmailContent {
+  const buyer = escapeHtml(input.buyerName);
+  const store = escapeHtml(input.storeName);
+  const amount = formatNaira(input.amountKobo);
+  const reasonText = BUYER_REASON_TEXT[input.reason];
+
+  return {
+    subject: `Your refund for order ${input.orderRef}`,
+    html: layout({
+      preheader: `We've refunded ${amount} for order ${input.orderRef}.`,
+      title: 'Your refund has been processed',
+      bodyHtml: `
+        <p style="${P}">Hi ${buyer},</p>
+        <p style="${P}">${reasonText}</p>
+        <p style="${P}">We have refunded <strong>${amount}</strong> for order <strong>${input.orderRef}</strong> from <strong>${store}</strong>.</p>
+        <p style="${P}"><strong>When will I get my money?</strong></p>
+        <p style="${P}">The refund goes back to the card or account you paid with. Depending on your bank, it can take several business days to show. If you don't see it after that, reply to this email or contact us with your order reference.</p>
+        <p style="${P}">You are welcome to place the order again if the item is still available.</p>`,
+      buttonLabel: `Visit ${input.storeName}`,
+      link: input.storeUrl,
+      footerNote:
+        "You're receiving this because you placed an order on Trustcart.",
+    }),
+    text: `Hi ${input.buyerName},\n\n${reasonText}\n\nWe have refunded ${amount} for order ${input.orderRef} from "${input.storeName}".\n\nThe refund goes back to the card or account you paid with. Depending on your bank, it can take several business days to show. If you don't see it after that, contact us with your order reference.\n\nYou can order again here: ${input.storeUrl}`,
+  };
+}
+
+type SellerRefundInput = {
+  sellerName: string;
+  storeName: string;
+  orderRef: string;
+  amountKobo: number;
+  reason: RefundReasonCode;
+  orderUrl: string;
+};
+
+export function sellerOrderRefundedEmail(
+  input: SellerRefundInput,
+): EmailContent {
+  const seller = escapeHtml(input.sellerName);
+  const store = escapeHtml(input.storeName);
+  const amount = formatNaira(input.amountKobo);
+  const reasonText = SELLER_REASON_TEXT[input.reason];
+
+  return {
+    subject: `Order ${input.orderRef} was refunded`,
+    html: layout({
+      preheader: `Order ${input.orderRef} on ${input.storeName} was refunded to the buyer.`,
+      title: 'An order was refunded',
+      bodyHtml: `
+        <p style="${P}">Hi ${seller},</p>
+        <p style="${P}">Order <strong>${input.orderRef}</strong> on <strong>${store}</strong> was refunded to the buyer (<strong>${amount}</strong>).</p>
+        <p style="${P}">${reasonText}</p>
+        <p style="${P}">This order will not be fulfilled and you will not be paid for it, so there is nothing you need to do.</p>`,
+      buttonLabel: 'View order',
+      link: input.orderUrl,
+      footerNote:
+        "You're receiving this because you have a store on Trustcart.",
+    }),
+    text: `Hi ${input.sellerName},\n\nOrder ${input.orderRef} on "${input.storeName}" was refunded to the buyer (${amount}).\n\n${reasonText}\n\nThis order will not be fulfilled and you will not be paid for it, so there is nothing you need to do.\n\nView the order: ${input.orderUrl}`,
+  };
+}

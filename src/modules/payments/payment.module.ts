@@ -10,6 +10,10 @@ import { PAYMENT_QUEUE } from './payment.constant.js';
 import { OutboxService } from '../mails/outbox.service.js';
 import { MailModule } from '../mails/mail.module.js';
 import { PaystackClient } from '../../infra/paystack/paystack.client.js';
+import { WebhookSweeperService } from './sweeper/webhook-sweeper.servics.js';
+import { RefundProcessor } from './refund/refund.processor.js';
+import { RefundQueueService } from './refund/refund.queue.js';
+import { REFUND_QUEUE } from './refund/refund.constant.js';
 
 @Module({
   providers: [
@@ -18,13 +22,16 @@ import { PaystackClient } from '../../infra/paystack/paystack.client.js';
     WebhookService,
     OutboxService,
     PaystackClient,
+    WebhookSweeperService,
+    RefundProcessor,
+    RefundQueueService,
   ],
   controllers: [PaymentWebhookController],
   imports: [
     DatabaseModule,
     PaystackModule,
     MailModule,
-    BullModule.registerQueue({ name: PAYMENT_QUEUE }),
+    BullModule.registerQueue({ name: PAYMENT_QUEUE }, { name: REFUND_QUEUE }),
   ],
 })
 export class PaymentModule {}

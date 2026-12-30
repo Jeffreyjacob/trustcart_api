@@ -2,6 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import {
   PaystackApiError,
+  PaystackConflictError,
   PaystackUnavailableError,
 } from './paystack.error.js';
 
@@ -27,6 +28,13 @@ export interface InitializedTransaction {
   authorization_url: string;
   access_code: string;
   reference: string;
+}
+
+export interface PaystackRefund {
+  id: number;
+  amount: number;
+  currrency: string;
+  status: string;
 }
 
 @Injectable()
@@ -71,6 +79,8 @@ export class PaystackClient {
       .catch(() => null)) as Envelope<T> | null;
 
     if (!response.ok || !json?.status) {
+      if (response.status === 409)
+        throw new PaystackConflictError(json?.message);
       throw new PaystackApiError(
         response.status,
         json?.message ?? 'Paystack request failed',
@@ -124,5 +134,31 @@ export class PaystackClient {
     );
 
     return res.data;
+  }
+
+  async createRefund(input: {
+    transaction: string;
+    amountkobo: number;
+    reference: string;
+  }): Promise<PaystackRefund> {
+    const res = await this.request<PaystackRefund>('/refund', {
+      method: 'POST',
+      body: {
+        transaction: input.transaction,
+        amount: input.amountkobo,
+        currency: 'NGN',
+        reference: input.reference,
+      },
+    });
+
+    return res.data;
+  }
+
+  async fetchRefund(reference: string): Promise<PaystackRefund | null> {
+    const res = await this.request<PaystackRefund[]>(
+      `/refund?reference=${encodeURIComponent(reference)}`,
+    );
+
+    return res.data.length ? res.data[0] : null;
   }
 }

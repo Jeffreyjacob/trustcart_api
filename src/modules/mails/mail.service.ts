@@ -4,14 +4,16 @@ import nodemailer, { type Transporter } from 'nodemailer';
 import {
   buyerOrderConfirmedEmail,
   BuyerOrderInput,
+  buyerRefundProcessedEmail,
   EmailContent,
   passwordResetEmail,
   SellerOrderInput,
   sellerOrderReceivedEmail,
+  sellerOrderRefundedEmail,
   storeCreatedEmail,
   verificationEmail,
 } from './templates/email-templates.js';
-import { OrderEmailItem } from './mail.type.js';
+import { MailPayloadMap, MailType, OrderEmailItem } from './mail.type.js';
 
 @Injectable()
 export class MailService {
@@ -59,6 +61,18 @@ export class MailService {
         ...input,
       }),
     );
+  }
+
+  async sendBuyerRefundProcessed(
+    p: MailPayloadMap[MailType.BuyerRefundProcessed],
+  ) {
+    const { to, ...rest } = p;
+    await this.send(to, buyerRefundProcessedEmail(rest));
+  }
+
+  async sendSellerOrderRefund(p: MailPayloadMap[MailType.SellerOrderRefunded]) {
+    const { to, ...rest } = p;
+    await this.send(to, sellerOrderRefundedEmail(rest));
   }
 
   async sendCreateStoreEmail(

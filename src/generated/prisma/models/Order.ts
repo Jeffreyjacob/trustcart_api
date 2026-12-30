@@ -395,6 +395,7 @@ export type OrderWhereInput = {
   store?: Prisma.XOR<Prisma.StoreScalarRelationFilter, Prisma.StoreWhereInput>
   items?: Prisma.OrderItemListRelationFilter
   holds?: Prisma.StockHoldListRelationFilter
+  refund?: Prisma.RefundListRelationFilter
 }
 
 export type OrderOrderByWithRelationInput = {
@@ -427,6 +428,7 @@ export type OrderOrderByWithRelationInput = {
   store?: Prisma.StoreOrderByWithRelationInput
   items?: Prisma.OrderItemOrderByRelationAggregateInput
   holds?: Prisma.StockHoldOrderByRelationAggregateInput
+  refund?: Prisma.RefundOrderByRelationAggregateInput
 }
 
 export type OrderWhereUniqueInput = Prisma.AtLeast<{
@@ -463,6 +465,7 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   store?: Prisma.XOR<Prisma.StoreScalarRelationFilter, Prisma.StoreWhereInput>
   items?: Prisma.OrderItemListRelationFilter
   holds?: Prisma.StockHoldListRelationFilter
+  refund?: Prisma.RefundListRelationFilter
 }, "id" | "paystackReference" | "storeId_idempotencyKey">
 
 export type OrderOrderByWithAggregationInput = {
@@ -560,6 +563,7 @@ export type OrderCreateInput = {
   store: Prisma.StoreCreateNestedOneWithoutOrdersInput
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
   holds?: Prisma.StockHoldCreateNestedManyWithoutOrderInput
+  refund?: Prisma.RefundCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateInput = {
@@ -591,6 +595,7 @@ export type OrderUncheckedCreateInput = {
   updatedAt?: Date | string
   items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
   holds?: Prisma.StockHoldUncheckedCreateNestedManyWithoutOrderInput
+  refund?: Prisma.RefundUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUpdateInput = {
@@ -622,6 +627,7 @@ export type OrderUpdateInput = {
   store?: Prisma.StoreUpdateOneRequiredWithoutOrdersNestedInput
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
   holds?: Prisma.StockHoldUpdateManyWithoutOrderNestedInput
+  refund?: Prisma.RefundUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateInput = {
@@ -653,6 +659,7 @@ export type OrderUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
   holds?: Prisma.StockHoldUncheckedUpdateManyWithoutOrderNestedInput
+  refund?: Prisma.RefundUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateManyInput = {
@@ -942,6 +949,20 @@ export type OrderUpdateOneRequiredWithoutHoldsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrderUpdateToOneWithWhereWithoutHoldsInput, Prisma.OrderUpdateWithoutHoldsInput>, Prisma.OrderUncheckedUpdateWithoutHoldsInput>
 }
 
+export type OrderCreateNestedOneWithoutRefundInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutRefundInput, Prisma.OrderUncheckedCreateWithoutRefundInput>
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutRefundInput
+  connect?: Prisma.OrderWhereUniqueInput
+}
+
+export type OrderUpdateOneRequiredWithoutRefundNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutRefundInput, Prisma.OrderUncheckedCreateWithoutRefundInput>
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutRefundInput
+  upsert?: Prisma.OrderUpsertWithoutRefundInput
+  connect?: Prisma.OrderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrderUpdateToOneWithWhereWithoutRefundInput, Prisma.OrderUpdateWithoutRefundInput>, Prisma.OrderUncheckedUpdateWithoutRefundInput>
+}
+
 export type OrderCreateWithoutStoreInput = {
   id?: string
   status?: $Enums.OrderStatus
@@ -970,6 +991,7 @@ export type OrderCreateWithoutStoreInput = {
   updatedAt?: Date | string
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
   holds?: Prisma.StockHoldCreateNestedManyWithoutOrderInput
+  refund?: Prisma.RefundCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutStoreInput = {
@@ -1000,6 +1022,7 @@ export type OrderUncheckedCreateWithoutStoreInput = {
   updatedAt?: Date | string
   items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
   holds?: Prisma.StockHoldUncheckedCreateNestedManyWithoutOrderInput
+  refund?: Prisma.RefundUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutStoreInput = {
@@ -1088,6 +1111,7 @@ export type OrderCreateWithoutItemsInput = {
   updatedAt?: Date | string
   store: Prisma.StoreCreateNestedOneWithoutOrdersInput
   holds?: Prisma.StockHoldCreateNestedManyWithoutOrderInput
+  refund?: Prisma.RefundCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutItemsInput = {
@@ -1118,6 +1142,7 @@ export type OrderUncheckedCreateWithoutItemsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   holds?: Prisma.StockHoldUncheckedCreateNestedManyWithoutOrderInput
+  refund?: Prisma.RefundUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutItemsInput = {
@@ -1164,6 +1189,7 @@ export type OrderUpdateWithoutItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   store?: Prisma.StoreUpdateOneRequiredWithoutOrdersNestedInput
   holds?: Prisma.StockHoldUpdateManyWithoutOrderNestedInput
+  refund?: Prisma.RefundUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutItemsInput = {
@@ -1194,6 +1220,7 @@ export type OrderUncheckedUpdateWithoutItemsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   holds?: Prisma.StockHoldUncheckedUpdateManyWithoutOrderNestedInput
+  refund?: Prisma.RefundUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateWithoutHoldsInput = {
@@ -1224,6 +1251,7 @@ export type OrderCreateWithoutHoldsInput = {
   updatedAt?: Date | string
   store: Prisma.StoreCreateNestedOneWithoutOrdersInput
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
+  refund?: Prisma.RefundCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutHoldsInput = {
@@ -1254,6 +1282,7 @@ export type OrderUncheckedCreateWithoutHoldsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
+  refund?: Prisma.RefundUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutHoldsInput = {
@@ -1300,6 +1329,7 @@ export type OrderUpdateWithoutHoldsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   store?: Prisma.StoreUpdateOneRequiredWithoutOrdersNestedInput
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
+  refund?: Prisma.RefundUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutHoldsInput = {
@@ -1330,6 +1360,147 @@ export type OrderUncheckedUpdateWithoutHoldsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
+  refund?: Prisma.RefundUncheckedUpdateManyWithoutOrderNestedInput
+}
+
+export type OrderCreateWithoutRefundInput = {
+  id?: string
+  status?: $Enums.OrderStatus
+  buyerName: string
+  buyerEmail: string
+  buyerPhone: string
+  addressLine: string
+  landmark?: string | null
+  city: string
+  state: string
+  totalKobo: number
+  platformFeeKobo: number
+  paystackReference?: string | null
+  idempotencyKey?: string | null
+  paidAt?: Date | string | null
+  authorizationUrl?: string | null
+  paidAmountKobo?: number | null
+  cancelledAt?: Date | string | null
+  expiredAt?: Date | string | null
+  shippedAt?: Date | string | null
+  shipNote?: string | null
+  shipPhotoUrl?: string | null
+  deliveredAt?: Date | string | null
+  completedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  store: Prisma.StoreCreateNestedOneWithoutOrdersInput
+  items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
+  holds?: Prisma.StockHoldCreateNestedManyWithoutOrderInput
+}
+
+export type OrderUncheckedCreateWithoutRefundInput = {
+  id?: string
+  storeId: string
+  status?: $Enums.OrderStatus
+  buyerName: string
+  buyerEmail: string
+  buyerPhone: string
+  addressLine: string
+  landmark?: string | null
+  city: string
+  state: string
+  totalKobo: number
+  platformFeeKobo: number
+  paystackReference?: string | null
+  idempotencyKey?: string | null
+  paidAt?: Date | string | null
+  authorizationUrl?: string | null
+  paidAmountKobo?: number | null
+  cancelledAt?: Date | string | null
+  expiredAt?: Date | string | null
+  shippedAt?: Date | string | null
+  shipNote?: string | null
+  shipPhotoUrl?: string | null
+  deliveredAt?: Date | string | null
+  completedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
+  holds?: Prisma.StockHoldUncheckedCreateNestedManyWithoutOrderInput
+}
+
+export type OrderCreateOrConnectWithoutRefundInput = {
+  where: Prisma.OrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrderCreateWithoutRefundInput, Prisma.OrderUncheckedCreateWithoutRefundInput>
+}
+
+export type OrderUpsertWithoutRefundInput = {
+  update: Prisma.XOR<Prisma.OrderUpdateWithoutRefundInput, Prisma.OrderUncheckedUpdateWithoutRefundInput>
+  create: Prisma.XOR<Prisma.OrderCreateWithoutRefundInput, Prisma.OrderUncheckedCreateWithoutRefundInput>
+  where?: Prisma.OrderWhereInput
+}
+
+export type OrderUpdateToOneWithWhereWithoutRefundInput = {
+  where?: Prisma.OrderWhereInput
+  data: Prisma.XOR<Prisma.OrderUpdateWithoutRefundInput, Prisma.OrderUncheckedUpdateWithoutRefundInput>
+}
+
+export type OrderUpdateWithoutRefundInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  buyerName?: Prisma.StringFieldUpdateOperationsInput | string
+  buyerEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  buyerPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  addressLine?: Prisma.StringFieldUpdateOperationsInput | string
+  landmark?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  totalKobo?: Prisma.IntFieldUpdateOperationsInput | number
+  platformFeeKobo?: Prisma.IntFieldUpdateOperationsInput | number
+  paystackReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  authorizationUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAmountKobo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shipNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipPhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  store?: Prisma.StoreUpdateOneRequiredWithoutOrdersNestedInput
+  items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
+  holds?: Prisma.StockHoldUpdateManyWithoutOrderNestedInput
+}
+
+export type OrderUncheckedUpdateWithoutRefundInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  storeId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  buyerName?: Prisma.StringFieldUpdateOperationsInput | string
+  buyerEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  buyerPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  addressLine?: Prisma.StringFieldUpdateOperationsInput | string
+  landmark?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  totalKobo?: Prisma.IntFieldUpdateOperationsInput | number
+  platformFeeKobo?: Prisma.IntFieldUpdateOperationsInput | number
+  paystackReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  authorizationUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAmountKobo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shipNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipPhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
+  holds?: Prisma.StockHoldUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateManyStoreInput = {
@@ -1388,6 +1559,7 @@ export type OrderUpdateWithoutStoreInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
   holds?: Prisma.StockHoldUpdateManyWithoutOrderNestedInput
+  refund?: Prisma.RefundUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutStoreInput = {
@@ -1418,6 +1590,7 @@ export type OrderUncheckedUpdateWithoutStoreInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
   holds?: Prisma.StockHoldUncheckedUpdateManyWithoutOrderNestedInput
+  refund?: Prisma.RefundUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateManyWithoutStoreInput = {
@@ -1456,11 +1629,13 @@ export type OrderUncheckedUpdateManyWithoutStoreInput = {
 export type OrderCountOutputType = {
   items: number
   holds: number
+  refund: number
 }
 
 export type OrderCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   items?: boolean | OrderCountOutputTypeCountItemsArgs
   holds?: boolean | OrderCountOutputTypeCountHoldsArgs
+  refund?: boolean | OrderCountOutputTypeCountRefundArgs
 }
 
 /**
@@ -1485,6 +1660,13 @@ export type OrderCountOutputTypeCountItemsArgs<ExtArgs extends runtime.Types.Ext
  */
 export type OrderCountOutputTypeCountHoldsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.StockHoldWhereInput
+}
+
+/**
+ * OrderCountOutputType without action
+ */
+export type OrderCountOutputTypeCountRefundArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RefundWhereInput
 }
 
 
@@ -1518,6 +1700,7 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   store?: boolean | Prisma.StoreDefaultArgs<ExtArgs>
   items?: boolean | Prisma.Order$itemsArgs<ExtArgs>
   holds?: boolean | Prisma.Order$holdsArgs<ExtArgs>
+  refund?: boolean | Prisma.Order$refundArgs<ExtArgs>
   _count?: boolean | Prisma.OrderCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["order"]>
 
@@ -1615,6 +1798,7 @@ export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   store?: boolean | Prisma.StoreDefaultArgs<ExtArgs>
   items?: boolean | Prisma.Order$itemsArgs<ExtArgs>
   holds?: boolean | Prisma.Order$holdsArgs<ExtArgs>
+  refund?: boolean | Prisma.Order$refundArgs<ExtArgs>
   _count?: boolean | Prisma.OrderCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OrderIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1630,6 +1814,7 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     store: Prisma.$StorePayload<ExtArgs>
     items: Prisma.$OrderItemPayload<ExtArgs>[]
     holds: Prisma.$StockHoldPayload<ExtArgs>[]
+    refund: Prisma.$RefundPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2055,6 +2240,7 @@ export interface Prisma__OrderClient<T, Null = never, ExtArgs extends runtime.Ty
   store<T extends Prisma.StoreDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StoreDefaultArgs<ExtArgs>>): Prisma.Prisma__StoreClient<runtime.Types.Result.GetResult<Prisma.$StorePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   items<T extends Prisma.Order$itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   holds<T extends Prisma.Order$holdsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$holdsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockHoldPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  refund<T extends Prisma.Order$refundArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$refundArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RefundPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2556,6 +2742,30 @@ export type Order$holdsArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   distinct?: Prisma.StockHoldScalarFieldEnum | Prisma.StockHoldScalarFieldEnum[]
+}
+
+/**
+ * Order.refund
+ */
+export type Order$refundArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Refund
+   */
+  select?: Prisma.RefundSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Refund
+   */
+  omit?: Prisma.RefundOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RefundInclude<ExtArgs> | null
+  where?: Prisma.RefundWhereInput
+  orderBy?: Prisma.RefundOrderByWithRelationInput | Prisma.RefundOrderByWithRelationInput[]
+  cursor?: Prisma.RefundWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RefundScalarFieldEnum | Prisma.RefundScalarFieldEnum[]
 }
 
 /**

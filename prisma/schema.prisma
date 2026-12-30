@@ -62,6 +62,19 @@ enum WebhookEventStatus {
   NEEEDS_REVIEW
 }
 
+enum  RefundStatus {
+  REQUESTED
+  PROCESSING
+  DONE
+  NEEDS_ATTENTION
+  FAILED
+}
+
+enum RefundReason {
+  LATE_PAYMENT_NO_STOCK
+  PAID_AFTER_CANCEL
+}
+
 model User {
   id              String    @id @default(uuid())
   name            String
@@ -221,9 +234,11 @@ model Order {
   createdAt           DateTime    @default(now())
   updatedAt           DateTime    @updatedAt
 
+
   store Store         @relation(fields: [storeId], references: [id])
   items OrderItem[]
   holds StockHold[]
+  refund Refund[]
 
   @@unique([storeId,idempotencyKey])
   @@index([storeId, status])
@@ -277,4 +292,22 @@ model WebhookEvent {
 
   @@unique([provider,dedupeKey])
   @@index([status,recievedAt])
+}
+
+model Refund {
+  id                 String    @id @default(uuid())
+  orderId            String    @unique
+  amounKobo          Int
+  reason             RefundReason
+  status             RefundStatus  @default(REQUESTED)
+  paystackReference  String
+  paystackRefundId   String?
+  attempts           Int          @default(0)
+  lastError          String?
+  createdAt          DateTime   @default(now())
+  processedAt        DateTime?
+
+  order        Order   @relation(fields: [orderId],references: [id])
+
+  @@index([status,createdAt])
 }

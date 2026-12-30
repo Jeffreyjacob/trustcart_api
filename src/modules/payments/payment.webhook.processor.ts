@@ -5,9 +5,14 @@ import { PrismaService } from '../../infra/database/prisma.service.js';
 import { OrderPaymentService } from './payment.orderPayment.service.js';
 import { Job } from 'bullmq';
 import { WebhookEventStatus } from '../../generated/prisma/enums.js';
+import { RefundService } from './refund/refund.service.js';
 
 interface StoredPayload {
-  data?: { reference: unknown };
+  data?: {
+    reference: unknown;
+    refund_reference?: unknown;
+    transaction_reference?: unknown;
+  };
 }
 
 type OutCome = 'processed' | 'ignored' | 'review';
@@ -19,6 +24,7 @@ export class PaymentProcessor extends WorkerHost {
   constructor(
     private readonly prisma: PrismaService,
     private readonly orderPayment: OrderPaymentService,
+    private readonly refundService: RefundService,
   ) {
     super();
   }
@@ -108,8 +114,60 @@ export class PaymentProcessor extends WorkerHost {
             return { outcome: 'processed' };
         }
       }
+      case 'refund.processed':
+      case 'refund.failed':
+      case 'refund.needs-attention': {
+        const refund = await this.findRefund(payload);
+        if (!refund) {
+          return {
+            outcome: 'ignored',
+            note: 'No matching refund in our system',
+          };
+        }
+
+        if (eventType === 'refund.processed') {
+          await this.refundService.complete(refund.id);
+        } else if (eventType === 'refund.failed') {
+          await this.refundService.markFailed(
+            refund.id,
+            'Paystack reported the refund failed',
+          );
+        } else {
+          await this.refundService.MarkNeedsAttention(
+            refund.id,
+            "Paystack needs the buyer's bank details",
+          );
+        }
+
+        this.logger.log(`${eventType} handled for refund ${refund.id}`);
+        return { outcome: 'processed' };
+      }
       default:
         return { outcome: 'ignored' };
     }
+  }
+
+  private async findRefund(
+    payload: StoredPayload,
+  ): Promise<{ id: string } | null> {
+    const refundRef = payload.data?.refund_reference;
+    if (typeof refundRef === 'string') {
+      const byId = await this.prisma.refund.findUnique({
+        where: { id: refundRef },
+        select: { id: true },
+      });
+
+      if (byId) return byId;
+    }
+
+    const txRef = payload.data?.transaction_reference;
+    if (typeof txRef === 'string') {
+      return this.prisma.refund.findFirst({
+        where: { paystackReference: txRef },
+        select: { id: true },
+      });
+    }
+
+    return null;
   }
 }

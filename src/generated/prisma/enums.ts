@@ -78,3 +78,22 @@ export const WebhookEventStatus = {
 } as const
 
 export type WebhookEventStatus = (typeof WebhookEventStatus)[keyof typeof WebhookEventStatus]
+
+
+export const RefundStatus = {
+  REQUESTED: 'REQUESTED',
+  PROCESSING: 'PROCESSING',
+  DONE: 'DONE',
+  NEEDS_ATTENTION: 'NEEDS_ATTENTION',
+  FAILED: 'FAILED'
+} as const
+
+export type RefundStatus = (typeof RefundStatus)[keyof typeof RefundStatus]
+
+
+export const RefundReason = {
+  LATE_PAYMENT_NO_STOCK: 'LATE_PAYMENT_NO_STOCK',
+  PAID_AFTER_CANCEL: 'PAID_AFTER_CANCEL'
+} as const
+
+export type RefundReason = (typeof RefundReason)[keyof typeof RefundReason]
