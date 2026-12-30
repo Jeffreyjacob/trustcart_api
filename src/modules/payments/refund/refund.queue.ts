@@ -19,7 +19,7 @@ export class RefundQueueService {
         attempts: 5,
         backoff: { type: 'exponential', delay: 10_000 },
         removeOnComplete: true,
-        removeOnFail: { age: 7 * 24 * 36000 },
+        removeOnFail: { age: 7 * 24 * 3600 },
       },
     );
   }

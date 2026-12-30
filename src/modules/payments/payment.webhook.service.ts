@@ -12,7 +12,11 @@ import { WebhookQueueService } from './payment.webhook.queue.js';
 
 interface PaystackWebhook {
   event: string;
-  data?: { id?: number | string; reference?: string };
+  data?: {
+    id?: number | string;
+    reference?: string;
+    refund_reference?: string;
+  };
 }
 
 @Injectable()
@@ -107,7 +111,8 @@ export class WebhookService {
   }
 
   private eventKey(parsed: PaystackWebhook, rawBody: Buffer): string {
-    const id = parsed.data?.id ?? parsed.data?.reference;
+    const d = parsed.data;
+    const id = d?.id ?? d?.reference ?? d?.refund_reference;
     return id !== undefined
       ? `${parsed.event}:${id}`
       : `${parsed.event}:sha256:${createHash('sha256').update(rawBody).digest('hex')}`;

@@ -2,7 +2,7 @@ import { Controller, Headers, HttpCode, Post, Req } from '@nestjs/common';
 import type { RawBodyRequest } from '@nestjs/common';
 import { SkipThrottle } from '@nestjs/throttler';
 import { Request } from 'express';
-import { WebhookService } from './paystack.webhook.service.js';
+import { WebhookService } from './payment.webhook.service.js';
 
 @Controller('webhook')
 @SkipThrottle()

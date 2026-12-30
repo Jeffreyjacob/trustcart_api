@@ -71,7 +71,7 @@ export class RefundProcessor extends WorkerHost {
           reference: refund.id,
         });
       } catch (error: any) {
-        if (!(error instanceof PaystackConflictError)) {
+        if (error instanceof PaystackConflictError) {
           paystackRefund = await this.paystack.fetchRefund(refund.id);
         } else if (
           error instanceof PaystackApiError &&
@@ -112,6 +112,7 @@ export class RefundProcessor extends WorkerHost {
     switch (paystackRefund.status) {
       case 'processed':
         await this.complete(refundId);
+        return;
       case 'failed':
         await this.prisma.refund.update({
           where: { id: refundId },

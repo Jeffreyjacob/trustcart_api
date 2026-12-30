@@ -9,7 +9,7 @@ import { RefundService } from './refund/refund.service.js';
 
 interface StoredPayload {
   data?: {
-    reference: unknown;
+    reference?: unknown;
     refund_reference?: unknown;
     transaction_reference?: unknown;
   };
@@ -108,6 +108,7 @@ export class PaymentProcessor extends WorkerHost {
           case 'order_not_found':
             return { outcome: 'ignored', note: 'No order for this reference' };
           case 'amount_mismatch':
+            return { outcome: 'review', note: 'Amount or currency mismatch' };
           case 'late_payment':
             return { outcome: 'review', note: result };
           default:

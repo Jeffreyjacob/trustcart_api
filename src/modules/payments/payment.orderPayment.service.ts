@@ -160,7 +160,7 @@ export class OrderPaymentService {
             data: { status: OrderStatus.PAID },
           });
 
-          if (claim.count === 0) throw new OutOfStockError();
+          if (claim.count === 0) throw new AlreadyHandledError();
 
           await tx.stockHold.createMany({
             data: items.map((i) => ({
@@ -178,6 +178,7 @@ export class OrderPaymentService {
 
         return 'paid';
       } catch (error: any) {
+        if (error instanceof AlreadyHandledError) return 'already_paid';
         if (!(error instanceof OutOfStockError)) throw error;
       }
     }
