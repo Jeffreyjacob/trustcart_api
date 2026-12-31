@@ -4,6 +4,7 @@ import nodemailer, { type Transporter } from 'nodemailer';
 import {
   buyerOrderConfirmedEmail,
   BuyerOrderInput,
+  buyerOrderShippedEmail,
   buyerRefundProcessedEmail,
   EmailContent,
   passwordResetEmail,
@@ -73,6 +74,11 @@ export class MailService {
   async sendSellerOrderRefund(p: MailPayloadMap[MailType.SellerOrderRefunded]) {
     const { to, ...rest } = p;
     await this.send(to, sellerOrderRefundedEmail(rest));
+  }
+
+  async sendBuyerOrderShipped(p: MailPayloadMap[MailType.BuyerOrderShipped]) {
+    const { to, ...rest } = p;
+    await this.send(to, buyerOrderShippedEmail(rest));
   }
 
   async sendCreateStoreEmail(

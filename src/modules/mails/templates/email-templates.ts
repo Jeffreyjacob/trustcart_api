@@ -385,3 +385,47 @@ export function sellerOrderRefundedEmail(
     text: `Hi ${input.sellerName},\n\nOrder ${input.orderRef} on "${input.storeName}" was refunded to the buyer (${amount}).\n\n${reasonText}\n\nThis order will not be fulfilled and you will not be paid for it, so there is nothing you need to do.\n\nView the order: ${input.orderUrl}`,
   };
 }
+
+type BuyerShippedInput = {
+  buyerName: string;
+  storeName: string;
+  orderRef: string;
+  note: string | null;
+  photoUrl: string | null;
+  trackingUrl: string;
+};
+
+export function buyerOrderShippedEmail(input: BuyerShippedInput): EmailContent {
+  const buyer = escapeHtml(input.buyerName);
+  const store = escapeHtml(input.storeName);
+
+  // Escape first, then turn line breaks into <br>, so the seller can't inject HTML.
+  const noteHtml = input.note
+    ? `<p style="${P}"><strong>Note from the seller</strong></p>
+       <p style="${P}background:${BRAND.pageBg};border:1px solid ${BRAND.border};border-radius:8px;padding:12px 14px;">${escapeHtml(input.note).replace(/\r?\n/g, '<br>')}</p>`
+    : '';
+
+  const photoHtml = input.photoUrl
+    ? `<p style="margin:0 0 16px;"><img src="${escapeHtml(input.photoUrl)}" alt="Photo of your order" width="100%" style="display:block;max-width:100%;height:auto;border-radius:8px;border:1px solid ${BRAND.border};"></p>`
+    : '';
+
+  return {
+    subject: `Your order ${input.orderRef} is on its way`,
+    html: layout({
+      preheader: `${input.storeName} has shipped your order ${input.orderRef}.`,
+      title: 'Your order is on its way',
+      bodyHtml: `
+        <p style="${P}">Hi ${buyer},</p>
+        <p style="${P}"><strong>${store}</strong> has shipped your order <strong>${input.orderRef}</strong>.</p>
+        ${noteHtml}
+        ${photoHtml}
+        <p style="${P}"><strong>When it arrives</strong></p>
+        <p style="${P}">Please open your order page and confirm that you received it. Your payment is held safely by Trustcart and is only released to the seller after you confirm. If something is wrong with your order, you can report a problem from the same page.</p>`,
+      buttonLabel: 'Track my order',
+      link: input.trackingUrl,
+      footerNote:
+        "You're receiving this because you placed an order on Trustcart.",
+    }),
+    text: `Hi ${input.buyerName},\n\n${input.storeName} has shipped your order ${input.orderRef}.${input.note ? `\n\nNote from the seller:\n${input.note}` : ''}${input.photoUrl ? `\n\nPhoto: ${input.photoUrl}` : ''}\n\nWhen it arrives, open your order page and confirm that you received it. Your payment is held safely by Trustcart until you confirm. If something is wrong, you can report a problem from the same page.\n\nTrack your order: ${input.trackingUrl}`,
+  };
+}

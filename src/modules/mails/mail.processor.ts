@@ -51,6 +51,8 @@ export class MailProcessor extends WorkerHost {
       }),
     [MailType.SellerOrderRefunded]: (p) =>
       this.mail.sendSellerOrderRefund({ ...p }),
+    [MailType.BuyerOrderShipped]: (p) =>
+      this.mail.sendBuyerOrderShipped({ ...p }),
   };
   constructor(
     private readonly mail: MailService,

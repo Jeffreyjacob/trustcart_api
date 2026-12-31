@@ -19,6 +19,7 @@ import { CheckoutModule } from './modules/checkout/checkout.module.js';
 import { PaystackModule } from './infra/paystack/paystack.module.js';
 import { TrackingTokenModule } from './infra/trackingtoken/tracking-token.module.js';
 import { PaymentModule } from './modules/payments/payment.module.js';
+import { OrderModule } from './modules/orders/order.module.js';
 
 @Global()
 @Module({
@@ -39,6 +40,7 @@ import { PaymentModule } from './modules/payments/payment.module.js';
     PaystackModule,
     TrackingTokenModule,
     PaymentModule,
+    OrderModule,
   ],
   controllers: [AppController],
   providers: [AppService, { provide: APP_GUARD, useClass: ThrottlerGuard }],

@@ -6,6 +6,7 @@ export enum MailType {
   SellerOrderRecieved = 'seller-order-recieved',
   BuyerRefundProcessed = 'buyer-refund-processed',
   SellerOrderRefunded = 'seller-order-refunded',
+  BuyerOrderShipped = 'buyer-order-shipped',
 }
 
 export type RefundReasonCode = 'LATE_PAYMENT_NO_STOCK' | 'PAID_AFTER_CANCEL';
@@ -66,5 +67,14 @@ export type MailPayloadMap = {
     amountKobo: number;
     reason: RefundReasonCode;
     orderUrl: string;
+  };
+  [MailType.BuyerOrderShipped]: {
+    to: string;
+    buyerName: string;
+    storeName: string;
+    orderRef: string;
+    note: string | null;
+    photoUrl: string | null;
+    trackingUrl: string;
   };
 };
